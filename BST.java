@@ -23,8 +23,7 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
     @Override
     public int size() {
-        // TODO (Abdulrahman Aldawood)
-        return 0;
+        return size;
     }
 
     @Override
@@ -35,8 +34,7 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
     @Override
     public T retrieve() {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+        return current.data;
     }
 
     @Override

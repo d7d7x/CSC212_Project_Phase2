@@ -9,6 +9,8 @@ public class BSTNode<K extends Comparable<K>, T> {
     public BSTNode<K, T> right;
 
     public BSTNode(K key, T data) {
-        // TODO (Abdulrahman Aldawood)
+        this.key = key;
+        this.data = data;
+        left = right = null;
     }
 }
