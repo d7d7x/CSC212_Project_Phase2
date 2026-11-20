@@ -1,3 +1,4 @@
+// Given with the spec, do not change. Used by Nawaf bin Jurayyan (indexSize, indexHeight, option 6).
 /**
  * The nine indexes of Section 2.3, used to ask the system for an index's
  * size and height.

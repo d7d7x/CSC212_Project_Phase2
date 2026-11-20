@@ -7,10 +7,17 @@ Fall 2026 · Deadline: **December 3, 2026**
 | Path | Contents |
 |---|---|
 | `I*.java`, `IndexName.java`, `VehicleType.java` | Phase 2 interfaces given with the spec (do not change) |
-| `LinkedList.java`, `Node.java` | Reused unchanged from Phase 1 (only for returning results) |
+| `LinkedList.java`, `Node.java`, `DateTime.java` | Reused unchanged from Phase 1 |
 | `drivers_30.csv`, `riders_100.csv`, `rides_40.csv` | Input data, loaded in this order at start-up |
 
-Files each of us still has to write: `BSTNode`, `BST`, `TimeSlot`, `Person`, `Rider`, `Driver`, `Ride`, `PrivateRide`, `SharedRide`, `DateTime`, `RideSharingSystem`, `Main`.
+Every class to write already exists as a stub that compiles. The owner's name is at the top of each file, and the methods are marked `TODO: <name>`:
+
+| File | Owner |
+|---|---|
+| `BSTNode.java`, `Person.java`, `Rider.java` | Abdulrahman Aldawood |
+| `Driver.java` | Nawaf bin Jurayyan |
+| `TimeSlot.java`, `Ride.java`, `PrivateRide.java`, `SharedRide.java` | Mohammed Saud Altamimi |
+| `BST.java`, `RideSharingSystem.java`, `Main.java` | Shared: the owner is written on each method / menu option |
 
 ## Work division
 

@@ -1,3 +1,4 @@
+// Given with the spec, do not change. Implemented by Abdulrahman Aldawood (Rider.java).
 /**
  * A rider. Riders are compared by ID.
  */
