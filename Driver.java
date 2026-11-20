@@ -14,17 +14,20 @@ public class Driver extends Person implements IDriver {
 
     @Override
     public String getVehiclePlate() {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public VehicleType getVehicleType() {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public int compareTo(IDriver other) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return 0;
     }
 
     // TODO (Nawaf bin Jurayyan): toString()

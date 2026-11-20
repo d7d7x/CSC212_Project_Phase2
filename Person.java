@@ -13,26 +13,30 @@ public abstract class Person implements IPerson {
 
     @Override
     public int getId() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return 0;
     }
 
     @Override
     public String getName() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public String getPhoneNumber() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public void setPhoneNumber(String phoneNumber) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
     }
 
     @Override
     public IBST<ITimeSlot, IRide> getSchedule() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 }

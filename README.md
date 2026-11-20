@@ -10,7 +10,7 @@ Fall 2026 · Deadline: **December 3, 2026**
 | `LinkedList.java`, `Node.java`, `DateTime.java` | Reused unchanged from Phase 1 |
 | `drivers_30.csv`, `riders_100.csv`, `rides_40.csv` | Input data, loaded in this order at start-up |
 
-Every class to write already exists as a stub that compiles. The owner's name is at the top of each file, and the methods are marked `TODO: <name>`:
+Every class to write already exists as a stub that compiles. The owner's name is at the top of each file, and each method has a `// TODO (<name>)` comment:
 
 | File | Owner |
 |---|---|

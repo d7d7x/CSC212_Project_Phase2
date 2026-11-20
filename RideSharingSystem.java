@@ -18,133 +18,159 @@ public class RideSharingSystem implements IRideSharingSystem {
     // ======================= Abdulrahman Aldawood =======================
     @Override
     public int loadRidersFromCSV(String ridersFilePath) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return 0;
     }
 
     @Override
     public boolean addRider(IRider rider) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return false;
     }
 
     @Override
     public IRider searchRiderById(int riderId) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public LinkedList<IRider> searchRidersByName(String fullName) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public LinkedList<IRider> searchRidersByHomeCity(String homeCity) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public LinkedList<IRider> getAllRiders() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public boolean removeRider(int riderId) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return false;
     }
 
     @Override
     public LinkedList<IRide> searchRidesByRiderName(String riderName) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     // ======================= Nawaf bin Jurayyan =======================
     @Override
     public int loadDriversFromCSV(String driversFilePath) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return 0;
     }
 
     @Override
     public int loadRidesFromCSV(String ridesFilePath) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return 0;
     }
 
     @Override
     public boolean addDriver(IDriver driver) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return false;
     }
 
     @Override
     public IDriver searchDriverById(int driverId) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public LinkedList<IDriver> searchDriversByVehicleType(VehicleType vehicleType) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public LinkedList<IDriver> getAllDrivers() {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public boolean removeDriver(int driverId) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return false;
     }
 
     @Override
     public LinkedList<IDriver> findAvailableDrivers(ITimeSlot timeSlot, VehicleType vehicleType) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public LinkedList<IRide> searchRidesByPickupLocation(String pickupLocation) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public LinkedList<IRide> getAllRidesAlphabetically() {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public LinkedList<IRide> searchRidesByPickupTimeRange(IDateTime from, IDateTime to) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public int nbKeyCompRiderById(int riderId) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return 0;
     }
 
     @Override
     public int indexSize(IndexName index) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return 0;
     }
 
     @Override
     public int indexHeight(IndexName index) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return 0;
     }
 
     // ======================= Mohammed Saud Altamimi =======================
     @Override
     public int schedulePrivateRide(String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, int riderId, int driverId) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return 0;
     }
 
     @Override
     public int scheduleSharedRide(String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, int[] riderIds, int driverId) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return 0;
     }
 
     @Override
     public boolean cancelRide(int rideId) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return false;
     }
 
     @Override
     public LinkedList<IRider> getSharedRideParticipants(int rideId) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 }

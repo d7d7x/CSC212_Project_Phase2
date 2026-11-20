@@ -12,32 +12,38 @@ public abstract class Ride implements IRide {
 
     @Override
     public int getRideId() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return 0;
     }
 
     @Override
     public String getPickupLocation() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public String getDropoffLocation() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public ITimeSlot getTimeSlot() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public IDriver getDriver() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public int compareTo(IRide other) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return 0;
     }
 
     // TODO (Mohammed Saud Altamimi): toString()

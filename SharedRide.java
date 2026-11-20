@@ -13,26 +13,31 @@ public class SharedRide extends Ride implements ISharedRide {
 
     @Override
     public LinkedList<IRider> getParticipants() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public boolean addParticipant(IRider rider) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return false;
     }
 
     @Override
     public boolean removeParticipantById(int riderId) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return false;
     }
 
     @Override
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return false;
     }
 
     @Override
     public boolean hasRider(int riderId) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return false;
     }
 }

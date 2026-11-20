@@ -15,53 +15,63 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
     @Override
     public boolean empty() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return false;
     }
 
     @Override
     public int size() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return 0;
     }
 
     @Override
     public boolean findKey(K key) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return false;
     }
 
     @Override
     public T retrieve() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public boolean insert(K key, T data) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return false;
     }
 
     @Override
     public boolean removeKey(K key) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return false;
     }
 
     // ======================= Nawaf bin Jurayyan =======================
     @Override
     public LinkedList<T> inOrder() {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public LinkedList<T> rangeSearch(K low, K high) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return null;
     }
 
     @Override
     public int nbKeyComp(K key) {
-        throw new UnsupportedOperationException("TODO: Nawaf bin Jurayyan");
+        // TODO (Nawaf bin Jurayyan)
+        return 0;
     }
 
     // ======================= Mohammed Saud Altamimi =======================
     @Override
     public int height() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return 0;
     }
 }

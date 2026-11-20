@@ -13,17 +13,20 @@ public class Rider extends Person implements IRider {
 
     @Override
     public String getEmail() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public String getHomeCity() {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return null;
     }
 
     @Override
     public int compareTo(IRider other) {
-        throw new UnsupportedOperationException("TODO: Abdulrahman Aldawood");
+        // TODO (Abdulrahman Aldawood)
+        return 0;
     }
 
     // TODO (Abdulrahman Aldawood): toString()

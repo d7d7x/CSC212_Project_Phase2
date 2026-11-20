@@ -12,11 +12,13 @@ public class PrivateRide extends Ride implements IPrivateRide {
 
     @Override
     public IRider getRider() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public boolean hasRider(int riderId) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return false;
     }
 }

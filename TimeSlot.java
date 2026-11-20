@@ -12,17 +12,20 @@ public class TimeSlot implements ITimeSlot {
 
     @Override
     public IDateTime getStart() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public IDateTime getEnd() {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return null;
     }
 
     @Override
     public int compareTo(ITimeSlot other) {
-        throw new UnsupportedOperationException("TODO: Mohammed Saud Altamimi");
+        // TODO (Mohammed Saud Altamimi)
+        return 0;
     }
 
     // TODO (Mohammed Saud Altamimi): toString() as "MM/DD/YYYY HH:MM - MM/DD/YYYY HH:MM"
