@@ -7,16 +7,18 @@
 public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
     // TODO (Abdulrahman Aldawood): fields (root, current, size counter)
-
+    public BSTNode<K, T> root; 
+    public BSTNode<K, T> current;
+    public int size;
     // ======================= Abdulrahman Aldawood =======================
     public BST() {
-        // TODO (Abdulrahman Aldawood)
+        root = current = null;
+        size = 0;
     }
 
     @Override
     public boolean empty() {
-        // TODO (Abdulrahman Aldawood)
-        return false;
+        return root == null;
     }
 
     @Override
