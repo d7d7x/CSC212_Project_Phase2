@@ -19,6 +19,12 @@ Every class to write already exists as a stub that compiles. The owner's name is
 | `TimeSlot.java`, `Ride.java`, `PrivateRide.java`, `SharedRide.java` | Mohammed Saud Altamimi |
 | `BST.java`, `RideSharingSystem.java`, `Main.java` | Shared: the owner is written on each method / menu option |
 
+## Open in VS Code
+
+1. Install the **Extension Pack for Java** (VS Code suggests it when you open the folder). It comes with its own JDK, so nothing else is needed.
+2. **File > Open Folder** and pick this repo's folder (the one with `Main.java`), not a parent folder.
+3. Press **F5** (or **Run > Start Debugging** and pick **Run Main**). The program runs in the terminal from the repo folder, so the CSV files are found by name and you can type menu input.
+
 ## Work division
 
 | Student | ID | Area | Hard-rate | Size | Effort |
