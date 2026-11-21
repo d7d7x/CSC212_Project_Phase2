@@ -28,7 +28,21 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
     @Override
     public boolean findKey(K key) {
-        // TODO (Abdulrahman Aldawood)
+        if(empty() || key == null)
+            return false;
+        BSTNode<K,T> q = root , p = root;
+        while(p != null){
+            q = p;
+            if (p.key.compareTo(key) == 0){
+                current = p;
+                return true;
+            }
+            else if (p.key.compareTo(key) > 0)
+                p = p.left;
+            else 
+                p = p.right;
+        }
+        current = q;
         return false;
     }
 
@@ -39,14 +53,34 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
     @Override
     public boolean insert(K key, T data) {
-        // TODO (Abdulrahman Aldawood)
-        return false;
+        if(key == null)
+            return false;
+        BSTNode<K,T> p = current;
+        if(findKey(key)){
+            current = p;
+            return false;
+        }
+        else{
+            p = new BSTNode<K,T>(key , data); 
+            if(empty()){
+                root = current = p;
+            }
+            else if(current.key.compareTo(p.key) < 0){
+                current.right = p;
+                current = current.right;
+            }
+            else{
+                current.left = p;
+                current = current.left;
+            }    
+            size++;
+            return true;
+        }
     }
 
     @Override
     public boolean removeKey(K key) {
-        // TODO (Abdulrahman Aldawood)
-        return false;
+      return false;
     }
 
     // ======================= Nawaf bin Jurayyan =======================

@@ -1,7 +1,4 @@
-/*
- * Owner: Abdulrahman Aldawood
- * Fields agreed on day 1: key, data, left, right.
- */
+
 public class BSTNode<K extends Comparable<K>, T> {
     public K key;
     public T data;
@@ -11,6 +8,21 @@ public class BSTNode<K extends Comparable<K>, T> {
     public BSTNode(K key, T data) {
         this.key = key;
         this.data = data;
-        left = right = null;
+        left = right = null;    
+    }
+
+    public BSTNode()
+    {
+        key = null;
+        data = null;
+        right = null;
+        left = null;
+    }
+
+    public BSTNode(K key, T data, BSTNode<K, T> left, BSTNode<K, T> right) {
+        this.key = key;
+        this.data = data;
+        this.left = left;
+        this.right = right;
     }
 }
