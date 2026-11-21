@@ -14,6 +14,39 @@ public class RideSharingSystem implements IRideSharingSystem {
     // TODO (Abdulrahman Aldawood): private helper to remove a value from an inner BST (remove the outer key if it becomes empty)
 
     // TODO (Mohammed Saud Altamimi): private void deleteRide(IRide ride) - removes a ride from every index and schedule (deliver Nov 25)
+    private void deleteRide(IRide ride) {
+        int rideId = ride.getRideId();
+        ITimeSlot timeSlot = ride.getTimeSlot();
+
+        ridesById.removeKey(rideId);
+        removeFromInnerBST(ridesByPickupLocation, ride.getPickupLocation(), rideId);
+        removeFromInnerBST(ridesByPickupTime, timeSlot.getStart(), rideId);
+
+        ride.getDriver().getSchedule().removeKey(timeSlot);
+
+        if (ride instanceof IPrivateRide) {
+            IPrivateRide privateRide = (IPrivateRide) ride;
+            privateRide.getRider().getSchedule().removeKey(timeSlot);
+        } else if (ride instanceof ISharedRide) {
+            ISharedRide sharedRide = (ISharedRide) ride;
+            LinkedList<IRider> riders = sharedRide.getParticipants();
+
+            if (riders.empty()) {
+                return;
+            }
+
+            riders.findFirst();
+            while (true) {
+                IRider rider = riders.retrieve();
+                rider.getSchedule().removeKey(timeSlot);
+
+                if (riders.last()) {
+                    break;
+                }
+                riders.findNext();
+            }
+        }
+    }
 
     // ======================= Abdulrahman Aldawood =======================
     @Override
@@ -150,27 +183,104 @@ public class RideSharingSystem implements IRideSharingSystem {
     }
 
     // ======================= Mohammed Saud Altamimi =======================
-    @Override
-    public int schedulePrivateRide(String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, int riderId, int driverId) {
-        // TODO (Mohammed Saud Altamimi)
-        return 0;
+        @Override
+        public int schedulePrivateRide(String pickupLocation, String dropoffLocation,   ITimeSlot timeSlot, int riderId, int driverId) {
+            if (timeSlot == null) {
+            return -1;
+        }
+
+        IRider rider = searchRiderById(riderId);
+        IDriver driver = searchDriverById(driverId);
+
+        if (rider == null || driver == null) {
+            return -1;
+        }
+
+        if (rider.getSchedule().findKey(timeSlot) || driver.getSchedule().findKey(timeSlot)) {
+            return -1;
+        }
+
+        int rideId = nextRideId++;
+        IRide ride = new PrivateRide(rideId, pickupLocation, dropoffLocation, timeSlot, rider, driver);
+
+        ridesById.insert(rideId, ride);
+        addToInnerBST(ridesByPickupLocation, pickupLocation, rideId, ride);
+        addToInnerBST(ridesByPickupTime, timeSlot.getStart(), rideId, ride);
+
+        rider.getSchedule().insert(timeSlot, ride);
+        driver.getSchedule().insert(timeSlot, ride);
+
+        return rideId;
     }
 
     @Override
     public int scheduleSharedRide(String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, int[] riderIds, int driverId) {
         // TODO (Mohammed Saud Altamimi)
-        return 0;
+        if (timeSlot == null || riderIds == null || riderIds.length < 2) {
+            return -1;
+        }
+
+        IDriver driver = searchDriverById(driverId);
+        if (driver == null || driver.getSchedule().findKey(timeSlot)) {
+            return -1;
+        }
+
+        BST<Integer, Integer> seenIds = new BST<>();
+
+        for (int i = 0; i < riderIds.length; i++) {
+            int riderId = riderIds[i];
+            IRider rider = searchRiderById(riderId);
+
+            if (rider == null || rider.getSchedule().findKey(timeSlot)) {
+                return -1;
+            }
+            if (!seenIds.insert(riderId, riderId)) {
+                return -1;
+            }
+        }
+
+        int rideId = nextRideId++;
+        SharedRide ride = new SharedRide( rideId, pickupLocation, dropoffLocation, timeSlot, driver);
+
+        for (int i = 0; i < riderIds.length; i++) {
+            IRider rider = searchRiderById(riderIds[i]);
+            ride.addParticipant(rider);
+            rider.getSchedule().insert(timeSlot, ride);
+        }
+
+        driver.getSchedule().insert(timeSlot, ride);
+        ridesById.insert(rideId, ride);
+        addToInnerBST(ridesByPickupLocation, pickupLocation, rideId, ride);
+        addToInnerBST(ridesByPickupTime, timeSlot.getStart(), rideId, ride);
+
+        return rideId;
     }
 
     @Override
     public boolean cancelRide(int rideId) {
         // TODO (Mohammed Saud Altamimi)
-        return false;
+        if(!ridesById.findKey(rideId))
+            return false;
+
+        IRide ride=ridesById.retrieve();
+        deleteRide(ride);
+        return true;
+
     }
 
     @Override
     public LinkedList<IRider> getSharedRideParticipants(int rideId) {
         // TODO (Mohammed Saud Altamimi)
-        return null;
+        LinkedList<IRider> l=new LinkedList<>();
+        
+        if(!ridesById.findKey(rideId))
+            return l;
+
+        IRide ride=ridesById.retrieve();
+        if(ride instanceof ISharedRide){
+            ISharedRide sharedRide = (ISharedRide) ride;
+            return sharedRide.getParticipants();
+        }
+        return l;
     }
 }
