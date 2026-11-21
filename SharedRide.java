@@ -3,41 +3,35 @@
  * Participants are kept in a BST<Integer, IRider> keyed by rider ID.
  */
 public class SharedRide extends Ride implements ISharedRide {
-
-    // TODO (Mohammed Saud Altamimi): participants BST
+    private final BST<Integer, IRider> participants;
 
     public SharedRide(int rideId, String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, IDriver driver) {
         super(rideId, pickupLocation, dropoffLocation, timeSlot, driver);
-        // TODO (Mohammed Saud Altamimi)
+        this.participants = new BST<>();
     }
 
     @Override
     public LinkedList<IRider> getParticipants() {
-        // TODO (Mohammed Saud Altamimi)
-        return null;
+        return participants.inOrder();
     }
 
     @Override
     public boolean addParticipant(IRider rider) {
-        // TODO (Mohammed Saud Altamimi)
-        return false;
+        return rider != null && participants.insert(rider.getId(), rider);
     }
 
     @Override
     public boolean removeParticipantById(int riderId) {
-        // TODO (Mohammed Saud Altamimi)
-        return false;
+        return participants.removeKey(riderId);
     }
 
     @Override
     public boolean isEmpty() {
-        // TODO (Mohammed Saud Altamimi)
-        return false;
+        return participants.empty();
     }
 
     @Override
     public boolean hasRider(int riderId) {
-        // TODO (Mohammed Saud Altamimi)
-        return false;
+        return participants.findKey(riderId);
     }
 }

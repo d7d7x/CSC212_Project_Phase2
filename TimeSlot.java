@@ -2,31 +2,42 @@
  * Owner: Mohammed Saud Altamimi
  */
 public class TimeSlot implements ITimeSlot {
+    private final IDateTime start;
+    private final IDateTime end;
 
-    // TODO (Mohammed Saud Altamimi): fields
-
-    // Throws IllegalArgumentException unless start.compareTo(end) < 0.
     public TimeSlot(IDateTime start, IDateTime end) {
-        // TODO (Mohammed Saud Altamimi)
+        if (start == null || end == null || start.compareTo(end) >= 0) {
+            throw new IllegalArgumentException("The start must be before the end");
+        }
+        this.start = start;
+        this.end = end;
     }
 
     @Override
     public IDateTime getStart() {
-        // TODO (Mohammed Saud Altamimi)
-        return null;
+        return start;
     }
 
     @Override
     public IDateTime getEnd() {
-        // TODO (Mohammed Saud Altamimi)
-        return null;
+        return end;
     }
 
     @Override
     public int compareTo(ITimeSlot other) {
-        // TODO (Mohammed Saud Altamimi)
+        if (end.compareTo(other.getStart()) <= 0) {
+            return -1;
+        }
+
+        if (start.compareTo(other.getEnd()) >= 0) {
+            return 1;
+        }
+
         return 0;
     }
 
-    // TODO (Mohammed Saud Altamimi): toString() as "MM/DD/YYYY HH:MM - MM/DD/YYYY HH:MM"
+    @Override
+    public String toString() {
+        return start.format() + " - " + end.format();
+    }
 }
