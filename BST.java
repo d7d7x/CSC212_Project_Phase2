@@ -86,22 +86,66 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
     // ======================= Nawaf bin Jurayyan =======================
     @Override
     public LinkedList<T> inOrder() {
-        // TODO (Nawaf bin Jurayyan)
+       // TODO (Nawaf bin Jurayyan)
+        if(root == null)
         return null;
+    LinkedList<T> list = new LinkedList<>();
+    inOrderRec(root, list);
+     return list;
+    }
+    private void inOrderRec(BSTNode<K,T> node, LinkedList<T> list){
+        if(node == null)
+        return ;
+        inOrderRec(node.left, list);
+        list.insert(node.data);
+        inOrderRec(node.right,list);
     }
 
     @Override
     public LinkedList<T> rangeSearch(K low, K high) {
         // TODO (Nawaf bin Jurayyan)
+      if(root == null)
         return null;
+    LinkedList<T> list = new LinkedList<>();
+    rangeSearchRec(root, low, high, list);
+    return list;
     }
+    private void rangeSearchRec(BSTNode<K,T> node, K low, K high, LinkedList<T> list){
+         if(node == null)
+            return;
+        // will go in in-order traversal and check if the key is in the range or not
+         if(node.key.compareTo(low) > 0)
+            rangeSearchRec(node.left, low, high, list);
+        
+         if(node.key.compareTo(low) >= 0 && node.key.compareTo(high) <= 0)
+            list.insert(node.data);
+        
+         if(node.key.compareTo(high) < 0)
+            rangeSearchRec(node.right, low, high, list);
+            }
 
     @Override
     public int nbKeyComp(K key) {
         // TODO (Nawaf bin Jurayyan)
-        return 0;
+        if (root == null || key == null)
+            return 0;
+
+        return numberOfComparnods(root, key);
+
     }
 
+    private int numberOfComparnods(BSTNode<K,T> node, K key) {
+        if(node == null) return 0;
+        
+        int com = node.key.compareTo(key);
+        
+        if(com == 0)
+            return 1;
+        else if(com>0)
+            return 1+ numberOfComparnods(node.left, key);
+        else
+            return 1+ numberOfComparnods(node.right, key);
+    }
     // ======================= Mohammed Saud Altamimi =======================
     @Override
     public int height() {
