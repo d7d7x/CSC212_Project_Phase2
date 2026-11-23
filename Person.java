@@ -1,42 +1,50 @@
-/*
- * Owner: Abdulrahman Aldawood
- * Creates schedule = new BST<ITimeSlot, IRide>(). Keep setPhoneNumber (10 digits);
- * remove setName and getRideHistory from Phase 1.
- */
+
+
 public abstract class Person implements IPerson {
 
-    // TODO (Abdulrahman Aldawood): fields id, name, phoneNumber, schedule
+    private int id;
+    private String name;
+    private String phoneNumber;
+    private BST<ITimeSlot, IRide> schedule;
 
     public Person(int id, String name, String phoneNumber) {
-        // TODO (Abdulrahman Aldawood)
+        setId( id);
+        setName( name);
+        setPhoneNumber( phoneNumber);
+        schedule = new BST<ITimeSlot, IRide>();
+
     }
 
     @Override
     public int getId() {
-        // TODO (Abdulrahman Aldawood)
-        return 0;
+        return id;
     }
 
     @Override
     public String getName() {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+        return name;
     }
 
     @Override
     public String getPhoneNumber() {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+        return phoneNumber;
     }
 
     @Override
     public void setPhoneNumber(String phoneNumber) {
-        // TODO (Abdulrahman Aldawood)
+        // [] this is for the range and {} for the len
+        if(phoneNumber == null || !phoneNumber.matches("[0-9]{10}")) 
+            throw new IllegalArgumentException("Phone number must be exactly 10 digits");
+        this.phoneNumber = phoneNumber;
     }
-
     @Override
     public IBST<ITimeSlot, IRide> getSchedule() {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+        return schedule;
+    }
+    public void setId(int id){
+        this.id = id;
+    }
+    public void setName(String name){
+        this.name = name;
     }
 }
