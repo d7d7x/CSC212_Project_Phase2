@@ -85,9 +85,9 @@ public boolean removeKey(K key) {
     BSTNode<K,T> q = null, p = root;
     while(p != null){
         int c = p.key.compareTo(key);
-        q = p;
         if(c == 0)
             break;
+        q = p;
         if(c < 0)
             p = p.right;
         else
@@ -107,9 +107,9 @@ public boolean removeKey(K key) {
             p.data = min.data;
             p.key = min.key;
             if (Pmin == p)
-                Pmin.left = min.right;
+                Pmin.right = min.right;
             else
-                Pmin.left = min.left;
+                Pmin.left = min.right;
             
         }
         else{ // case 1,2
@@ -127,6 +127,7 @@ public boolean removeKey(K key) {
                 q.right = chiled;
         }
         size --;
+        current = root;
         return true;
     }
 }

@@ -7,11 +7,42 @@
  */
 public class RideSharingSystem implements IRideSharingSystem {
 
-    // TODO (Abdulrahman Aldawood): the 9 index fields exactly as in Section 2.3 of the spec
-    private int nextRideId = 1;
+// Riders
+private IBST<Integer, IRider> ridersById = new BST<Integer, IRider>();
+private IBST<String, IBST<Integer, IRider>> ridersByName = new BST<String, IBST<Integer, IRider>>();
+private IBST<String, IBST<Integer, IRider>> ridersByHomeCity = new BST<String, IBST<Integer, IRider>>();
 
-    // TODO (Abdulrahman Aldawood): private helper to add a value to an inner BST (create it if the outer key is new)
-    // TODO (Abdulrahman Aldawood): private helper to remove a value from an inner BST (remove the outer key if it becomes empty)
+// Drivers
+private IBST<Integer, IDriver> driversById = new BST<Integer, IDriver>();
+private IBST<String, IDriver> driversByPlate = new BST<String, IDriver>();
+private IBST<VehicleType, IBST<Integer, IDriver>> driversByVehicleType = new BST<VehicleType, IBST<Integer, IDriver>>();
+
+// Rides
+private IBST<Integer, IRide> ridesById = new BST<Integer, IRide>();
+private IBST<String, IBST<Integer, IRide>> ridesByPickupLocation = new BST<String, IBST<Integer, IRide>>();
+private IBST<IDateTime, IBST<Integer, IRide>> ridesByPickupTime = new BST<IDateTime, IBST<Integer, IRide>>();  
+
+private int nextRideId = 1;
+
+    private <K extends Comparable<K>, V> void addToInnerBST(IBST<K, IBST<Integer, V>> index, K outerKey, int id, V value) {
+      if(index.findKey(outerKey)){
+        index.retrieve().insert( id, value);
+      }
+      else{
+        IBST<Integer,V> inner = new BST<Integer,V>();
+        inner.insert(id, value);
+        index.insert(outerKey, inner);
+      }
+    }
+
+    private <K extends Comparable<K>, V> void removeFromInnerBST(IBST<K, IBST<Integer, V>> index, K outerKey, int id) {
+      if(!index.findKey(outerKey))
+        return;
+      IBST<Integer,V> inner = index.retrieve();
+      inner.removeKey(id);
+      if(inner.empty())
+        index.removeKey(outerKey);
+    }
 
     // TODO (Mohammed Saud Altamimi): private void deleteRide(IRide ride) - removes a ride from every index and schedule (deliver Nov 25)
     private void deleteRide(IRide ride) {
