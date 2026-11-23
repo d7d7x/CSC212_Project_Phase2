@@ -78,10 +78,61 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
         }
     }
 
-    @Override
-    public boolean removeKey(K key) {
-      return false;
+@Override
+public boolean removeKey(K key) {
+   if(key == null)
+        return false;
+    BSTNode<K,T> q = null, p = root;
+    while(p != null){
+        int c = p.key.compareTo(key);
+        if(c == 0)
+            break;
+        q = p;
+        if(c < 0)
+            p = p.right;
+        else
+            p = p.left;
     }
+    if (p == null)
+        return false;
+    else{// we faound what we wants to delete
+        
+        // case 3
+        if(p.left != null && p.right != null){
+            BSTNode<K,T> Pmin = p , min = p.right;
+            while(min.left != null){
+                Pmin = min;
+                min = min.left;
+            }
+            p.data = min.data;
+            p.key = min.key;
+            if (Pmin == p)
+                Pmin.right = min.right;
+            else
+                Pmin.left = min.right;
+            
+        }
+        else{ // case 1,2
+            BSTNode<K,T> chiled;
+            if(p.left != null)
+                chiled = p.left;
+            else
+                chiled = p.right;
+            if (q == null){
+                root = chiled;
+            }
+            else if(q.left == p)
+                q.left = chiled;
+            else
+                q.right = chiled;
+        }
+        size --;
+        current = root;
+        return true;
+    }
+}
+
+
 
     // ======================= Nawaf bin Jurayyan =======================
     @Override
