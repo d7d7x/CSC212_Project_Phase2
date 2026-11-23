@@ -5,6 +5,9 @@
  *   Mohammed Saud Altamimi: scheduling, cancelRide + deleteRide, getSharedRideParticipants
  * This class never prints. All input and output is in Main.
  */
+
+import java.io.*;
+
 public class RideSharingSystem implements IRideSharingSystem {
 
 // Riders
@@ -80,17 +83,48 @@ private int nextRideId = 1;
     }
 
     // ======================= Abdulrahman Aldawood =======================
-    @Override
-    public int loadRidersFromCSV(String ridersFilePath) {
-        // TODO (Abdulrahman Aldawood)
-        return 0;
+@Override
+public int loadRidersFromCSV(String ridersFilePath) {
+    BufferedReader br;
+    try {
+        br = new BufferedReader(new FileReader(ridersFilePath));
+    } catch (Exception e) {
+        return -1;
     }
 
-    @Override
-    public boolean addRider(IRider rider) {
-        // TODO (Abdulrahman Aldawood)
-        return false;
+    int count = 0;
+    try {
+        String line = br.readLine();
+        while (line != null) {
+            try {
+                String[] p = line.split(",");
+                int id = Integer.parseInt(p[0].trim());
+                String name = p[1].trim(); // "  Ali  ".trim() become "Ali"
+                String email = p[2].trim();
+                String phone = p[3].trim();
+                String city = p[4].trim();
+
+                if (addRider(new Rider(id, name, email, phone, city)))
+                    count++;
+            } catch (Exception e) {
+            }
+            line = br.readLine();
+        }
+        br.close();
+    } catch (Exception e) {
     }
+    return count;
+}
+
+@Override
+public boolean addRider(IRider rider) {
+    if (rider == null || ridersById.findKey(rider.getId()))
+        return false;
+    ridersById.insert(rider.getId(), rider);
+    addToInnerBST(ridersByName, rider.getName(), rider.getId(), rider);
+    addToInnerBST(ridersByHomeCity, rider.getHomeCity(), rider.getId(), rider);
+    return true;
+}
 
     @Override
     public IRider searchRiderById(int riderId) {
