@@ -156,6 +156,18 @@ public boolean removeKey(K key) {
     @Override
     public int height() {
         // TODO (Mohammed Saud Altamimi)
-        return 0;
+        return recHeight(root);
+    }
+    private int recHeight(BSTNode<K,T> node){
+        if(node==null)
+            return 0;
+
+        int l=recHeight(node.left);
+        int r=recHeight(node.right);
+
+        if(l > r)
+            return 1+l;
+        else
+            return 1+r;
     }
 }

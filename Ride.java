@@ -3,48 +3,56 @@
  * All fields final, no setters, compare by ride ID, toString includes the ride ID.
  */
 public abstract class Ride implements IRide {
-
-    // TODO (Mohammed Saud Altamimi): final fields rideId, pickupLocation, dropoffLocation, timeSlot, driver
+    private final int rideId;
+    private final String pickupLocation;
+    private final String dropoffLocation;
+    private final ITimeSlot timeSlot;
+    private final IDriver driver;
 
     public Ride(int rideId, String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, IDriver driver) {
-        // TODO (Mohammed Saud Altamimi)
+        this.rideId = rideId;
+        this.pickupLocation = pickupLocation;
+        this.dropoffLocation = dropoffLocation;
+        this.timeSlot = timeSlot;
+        this.driver = driver;
     }
 
     @Override
     public int getRideId() {
-        // TODO (Mohammed Saud Altamimi)
-        return 0;
+        return rideId;
     }
 
     @Override
     public String getPickupLocation() {
-        // TODO (Mohammed Saud Altamimi)
-        return null;
+        return pickupLocation;
     }
 
     @Override
     public String getDropoffLocation() {
-        // TODO (Mohammed Saud Altamimi)
-        return null;
+        return dropoffLocation;
     }
 
     @Override
     public ITimeSlot getTimeSlot() {
-        // TODO (Mohammed Saud Altamimi)
-        return null;
+        return timeSlot;
     }
 
     @Override
     public IDriver getDriver() {
-        // TODO (Mohammed Saud Altamimi)
-        return null;
+        return driver;
+    }
+
+    @Override
+    public abstract boolean hasRider(int riderId);
+
+    @Override
+    public String toString() {
+        return "Ride [rideId=" + rideId + ", pickupLocation=" + pickupLocation
+                + ", dropoffLocation=" + dropoffLocation + ", timeSlot=" + timeSlot + ", driver=" + driver + "]";
     }
 
     @Override
     public int compareTo(IRide other) {
-        // TODO (Mohammed Saud Altamimi)
-        return 0;
+        return Integer.compare(rideId, other.getRideId());
     }
-
-    // TODO (Mohammed Saud Altamimi): toString()
 }
