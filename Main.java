@@ -46,6 +46,7 @@ public class Main {
                 continue;
             }
 
+            try {
             switch (choice) {
                 case 1:
                     // Abdulrahman: all riders, sorted by ID.
@@ -86,17 +87,15 @@ public class Main {
                     break;
                 case 5:{ 
                     System.out.print("1. Rider or 2. Driver? ");
-                    int type = input.nextInt();
+                    int type = readInt(input);
 
                     if (type != 1 && type != 2) {
-                        input.nextLine();
                         System.out.println("Invalid option.");
                         break;
                     }
 
                     System.out.print("Enter the ID: ");
-                    int id = input.nextInt();
-                    input.nextLine();
+                    int id = readInt(input);
 
                     IPerson person;
                     if (type == 1) {
@@ -126,14 +125,15 @@ public class Main {
                 }
                 case 6: {
                     // Nawaf: statistics of the nine outer index trees.
-                    System.out.printf("%-30s %8s %8s %12s%n",
+                    // Locale.ROOT keeps the digits in English on an Arabic Windows locale
+                    System.out.printf(java.util.Locale.ROOT, "%-30s %8s %8s %12s%n",
                             "Index", "Size", "Height", "Min height");
 
                     for (IndexName index : IndexName.values()) {
                         int size = system.indexSize(index);
                         int height = system.indexHeight(index);
 
-                        System.out.printf("%-30s %8d %8d %12d%n",
+                        System.out.printf(java.util.Locale.ROOT, "%-30s %8d %8d %12d%n",
                                 index, size, height, minimumHeight(size));
                     }
                     break;
@@ -215,8 +215,7 @@ public class Main {
 
                 case 10: {
                     System.out.print("1. Private or 2. Shared? ");
-                    int type = input.nextInt();
-                    input.nextLine();
+                    int type = readInt(input);
 
                     if (type != 1 && type != 2) {
                         System.out.println("Invalid option.");
@@ -224,10 +223,10 @@ public class Main {
                     }
 
                     System.out.print("Enter the pickup location: ");
-                    String pickupLocation = input.nextLine();
+                    String pickupLocation = input.nextLine().trim();
 
                     System.out.print("Enter the drop-off location: ");
-                    String dropoffLocation = input.nextLine();
+                    String dropoffLocation = input.nextLine().trim();
 
                     ITimeSlot timeSlot;
                     try {
@@ -244,21 +243,18 @@ public class Main {
                     }
 
                     System.out.print("Enter the driver ID: ");
-                    int driverId = input.nextInt();
-                    input.nextLine();
+                    int driverId = readInt(input);
 
                     int rideId;
                     if (type == 1) {
                         System.out.print("Enter the rider ID: ");
-                        int riderId = input.nextInt();
-                        input.nextLine();
+                        int riderId = readInt(input);
 
                         rideId = system.schedulePrivateRide(
                                 pickupLocation, dropoffLocation, timeSlot, riderId, driverId);
                     } else {
                         System.out.print("How many riders? ");
-                        int count = input.nextInt();
-                        input.nextLine();
+                        int count = readInt(input);
 
                         if (count < 2) {
                             System.out.println("A shared ride needs at least two riders.");
@@ -268,8 +264,7 @@ public class Main {
                         int[] riderIds = new int[count];
                         for (int i = 0; i < riderIds.length; i++) {
                             System.out.print("Enter rider " + (i + 1) + " ID: ");
-                            riderIds[i] = input.nextInt();
-                            input.nextLine();
+                            riderIds[i] = readInt(input);
                         }
 
                         rideId = system.scheduleSharedRide(pickupLocation, dropoffLocation, timeSlot, riderIds, driverId);
@@ -285,8 +280,7 @@ public class Main {
                 }
                 case 11: {
                     System.out.print("Enter the ride ID: ");
-                    int rideId = input.nextInt();
-                    input.nextLine();
+                    int rideId = readInt(input);
 
                     if (system.cancelRide(rideId)) {
                         System.out.println("Ride cancelled.");
@@ -315,7 +309,16 @@ public class Main {
                 default:
                     System.out.println("Invalid option.");
             }
+            } catch (NumberFormatException e) {
+                // A number was expected (an ID, a count, or a menu choice)
+                System.out.println("Invalid input. Enter a whole number.");
+            }
         }
+    }
+
+    // Reads a whole line and turns it into an int, so bad input never breaks the Scanner
+    private static int readInt(Scanner input) {
+        return Integer.parseInt(input.nextLine().trim());
     }
 
     // Shared date reader, also used by Mohammed's option 10.

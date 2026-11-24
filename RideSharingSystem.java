@@ -592,7 +592,8 @@ public int indexHeight(IndexName index) {
     // ======================= Mohammed Saud Altamimi =======================
         @Override
         public int schedulePrivateRide(String pickupLocation, String dropoffLocation,   ITimeSlot timeSlot, int riderId, int driverId) {
-            if (timeSlot == null) {
+            // null keys cannot go into the indexes, so reject them before changing anything
+            if (timeSlot == null || pickupLocation == null || dropoffLocation == null) {
             return -1;
         }
 
@@ -623,7 +624,8 @@ public int indexHeight(IndexName index) {
     @Override
     public int scheduleSharedRide(String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, int[] riderIds, int driverId) {
         // TODO (Mohammed Saud Altamimi)
-        if (timeSlot == null || riderIds == null || riderIds.length < 2) {
+        if (timeSlot == null || pickupLocation == null || dropoffLocation == null
+                || riderIds == null || riderIds.length < 2) {
             return -1;
         }
 

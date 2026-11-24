@@ -19,7 +19,8 @@ public class Driver extends Person implements IDriver {
     }
     
   
-public void setVehiclePlate(String vehiclePlate){
+    // Plate and type are BST keys, so these setters are private and used only by the constructor
+    private void setVehiclePlate(String vehiclePlate){
     if(vehiclePlate == null ||! vehiclePlate.matches("[A-Z]{3}[0-9]{4}")){
         throw new  IllegalArgumentException("Plate must contain 3 uppercase letters followed by 4 digits.");}
 
@@ -31,7 +32,7 @@ public void setVehiclePlate(String vehiclePlate){
           return vehiclePlate;
     }
     
-    public void setVehicleType(VehicleType vehicleType) {
+    private void setVehicleType(VehicleType vehicleType) {
         if(vehicleType == null){
             throw new IllegalArgumentException("Vehicle type cannot be null");
             }
