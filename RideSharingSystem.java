@@ -128,26 +128,28 @@ public boolean addRider(IRider rider) {
 
     @Override
     public IRider searchRiderById(int riderId) {
-        // TODO (Abdulrahman Aldawood)
+        if(ridersById.findKey(riderId))
+            return ridersById.retrieve();
         return null;
     }
 
     @Override
     public LinkedList<IRider> searchRidersByName(String fullName) {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+        if(ridersByName.findKey(fullName))
+            return ridersByName.retrieve().inOrder();
+        return new LinkedList<>(); // not null because retrun type is linkedlist not single rider
     }
 
     @Override
     public LinkedList<IRider> searchRidersByHomeCity(String homeCity) {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+        if(ridersByHomeCity.findKey(homeCity))
+            return ridersByHomeCity.retrieve().inOrder();
+        return new LinkedList<>();
     }
 
     @Override
     public LinkedList<IRider> getAllRiders() {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+        return ridersById.inOrder();
     }
 
     @Override
@@ -156,11 +158,31 @@ public boolean addRider(IRider rider) {
         return false;
     }
 
-    @Override
-    public LinkedList<IRide> searchRidesByRiderName(String riderName) {
-        // TODO (Abdulrahman Aldawood)
-        return null;
+@Override
+public LinkedList<IRide> searchRidesByRiderName(String riderName) {
+    IBST<Integer, IRide> temp = new BST<Integer, IRide>();
+    LinkedList<IRider> riders = searchRidersByName(riderName);
+
+    if (riders.empty())
+        return new LinkedList<IRide>();
+
+    riders.findFirst();
+    while (true) {
+        LinkedList<IRide> rides = riders.retrieve().getSchedule().inOrder();
+        if (!rides.empty()) {
+            rides.findFirst();
+            while (true) {
+                IRide ride = rides.retrieve();
+                temp.insert(ride.getRideId(), ride); // duplicate IDs are ignored
+                if (rides.last()) break;
+                rides.findNext();
+            }
+        }
+        if (riders.last()) break;
+        riders.findNext();
     }
+    return temp.inOrder();
+}
 
     // ======================= Nawaf bin Jurayyan =======================
     @Override
