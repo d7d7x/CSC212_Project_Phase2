@@ -5,6 +5,11 @@
  *   Mohammed Saud Altamimi: scheduling, cancelRide + deleteRide, getSharedRideParticipants
  * This class never prints. All input and output is in Main.
  */
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 public class RideSharingSystem implements IRideSharingSystem {
 
 // Riders
@@ -132,86 +137,375 @@ private int nextRideId = 1;
     @Override
     public int loadDriversFromCSV(String driversFilePath) {
         // TODO (Nawaf bin Jurayyan)
-        return 0;
+        if (driversFilePath == null) {
+        return -1;
+    }
+
+    int loaded = 0;
+
+    try (Scanner file = new Scanner(new File(driversFilePath))) {
+        while (file.hasNextLine()) {
+            String[] fields = file.nextLine().split(",", -1);
+
+            if (fields.length != 5) {
+                continue;
+            }
+
+            try {
+                int id = Integer.parseInt(fields[0].trim());
+                String name = fields[1].trim();
+                String phone = fields[2].trim();
+                String plate = fields[3].trim();
+                VehicleType type =
+                    VehicleType.valueOf(fields[4].trim());
+
+                Driver driver =
+                    new Driver(id, name, phone, plate, type);
+
+                if (addDriver(driver)) {
+                    loaded++;
+                }
+            } catch (IllegalArgumentException e) {
+                // Skip an invalid record.
+            }
+        }
+    } catch (FileNotFoundException e) {
+        return -1;
+    }
+
+    return loaded;
     }
 
     @Override
     public int loadRidesFromCSV(String ridesFilePath) {
         // TODO (Nawaf bin Jurayyan)
-        return 0;
+         if (ridesFilePath == null) {
+        return -1;
     }
+
+    int loaded = 0;
+
+    try (Scanner file = new Scanner(new File(ridesFilePath))) {
+        while (file.hasNextLine()) {
+            String[] fields = file.nextLine().split(",", -1);
+
+            if (fields.length != 7) {
+                continue;
+            }
+
+            try {
+                String type = fields[0].trim();
+                String pickup = fields[1].trim();
+                IDateTime start = parseCSVDateTime(fields[2]);
+                IDateTime end = parseCSVDateTime(fields[3]);
+                ITimeSlot slot = new TimeSlot(start, end);
+                String dropoff = fields[4].trim();
+                int driverId = Integer.parseInt(fields[5].trim());
+
+                int rideId;
+
+                if (type.equals("PRIVATE")) {
+                    int riderId =
+                        Integer.parseInt(fields[6].trim());
+
+                    rideId = schedulePrivateRide(
+                        pickup, dropoff, slot, riderId, driverId
+                    );
+                } else if (type.equals("SHARED")) {
+                    String[] ids = fields[6].split(";", -1);
+                    int[] riderIds = new int[ids.length];
+
+                    for (int i = 0; i < ids.length; i++) {
+                        riderIds[i] =
+                            Integer.parseInt(ids[i].trim());
+                    }
+
+                    rideId = scheduleSharedRide(
+                        pickup, dropoff, slot, riderIds, driverId
+                    );
+                } else {
+                    continue;
+                }
+
+                if (rideId > 0) {
+                    loaded++;
+                }
+            } catch (IllegalArgumentException e) {
+                // Skip an invalid record or time slot.
+            }
+        }
+    } catch (FileNotFoundException e) {
+        return -1;
+    }
+
+    return loaded;
+    }
+
+    private IDateTime parseCSVDateTime(String text) {
+    String[] parts = text.trim().split("\\s+");
+
+    if (parts.length != 2) {
+        throw new IllegalArgumentException("Invalid date/time format");
+    }
+
+    String[] date = parts[0].split("/", -1);
+    String[] time = parts[1].split(":", -1);
+
+    if (date.length != 3 || time.length != 2) {
+        throw new IllegalArgumentException("Invalid date/time format");
+    }
+
+    int month = Integer.parseInt(date[0]);
+    int day = Integer.parseInt(date[1]);
+    int year = Integer.parseInt(date[2]);
+    int hour = Integer.parseInt(time[0]);
+    int minute = Integer.parseInt(time[1]);
+
+    return new DateTime(year, month, day, hour, minute);
+}
+
 
     @Override
     public boolean addDriver(IDriver driver) {
         // TODO (Nawaf bin Jurayyan)
+         if (driver == null) {
         return false;
+    }
+
+    int id = driver.getId();
+    String plate = driver.getVehiclePlate();
+
+    // Check uniqueness before changing any index.
+    if (driversById.findKey(id) ||
+        driversByPlate.findKey(plate)) {
+        return false;
+    }
+
+    driversById.insert(id, driver);
+    driversByPlate.insert(plate, driver);
+
+    addToInnerBST(
+        driversByVehicleType,
+        driver.getVehicleType(),
+        id,
+        driver
+    );
+
+    return true;
     }
 
     @Override
     public IDriver searchDriverById(int driverId) {
         // TODO (Nawaf bin Jurayyan)
+        if (driversById.findKey(driverId)) {
+            return driversById.retrieve();
+        }
         return null;
     }
 
     @Override
     public LinkedList<IDriver> searchDriversByVehicleType(VehicleType vehicleType) {
         // TODO (Nawaf bin Jurayyan)
-        return null;
+        if (driversByVehicleType.findKey(vehicleType)) {
+            return driversByVehicleType.retrieve().inOrder();
+        }
+        return new LinkedList<IDriver>();
     }
 
     @Override
     public LinkedList<IDriver> getAllDrivers() {
         // TODO (Nawaf bin Jurayyan)
-        return null;
+        if (driversById.empty()) {
+            return new LinkedList<IDriver>();
+        }
+        return driversById.inOrder(); 
+
+        
     }
 
     @Override
     public boolean removeDriver(int driverId) {
         // TODO (Nawaf bin Jurayyan)
-        return false;
+        if (!driversById.findKey(driverId)) 
+            return false;
+     IDriver driver = driversById.retrieve();
+    LinkedList<IRide> rides = driver.getSchedule().inOrder();
+
+     
+    if (!rides.empty()) {
+        rides.findFirst();
+
+        while (true) {
+            deleteRide(rides.retrieve());
+
+            if (rides.last()) {
+                break;
+            }
+
+            rides.findNext();
+        }
     }
 
+    driversById.removeKey(driverId);
+    driversByPlate.removeKey(driver.getVehiclePlate());
+
+    removeFromInnerBST(
+        driversByVehicleType,
+        driver.getVehicleType(),
+        driverId
+    );
+
+    return true;
+}
     @Override
     public LinkedList<IDriver> findAvailableDrivers(ITimeSlot timeSlot, VehicleType vehicleType) {
         // TODO (Nawaf bin Jurayyan)
-        return null;
+        LinkedList<IDriver> availableDrivers = new LinkedList<>();
+
+        if (driversByVehicleType.findKey(vehicleType)) {
+            LinkedList<IDriver> drivers = driversByVehicleType.retrieve().inOrder();
+
+            if (!drivers.empty()) {
+                drivers.findFirst();
+
+                while (true) {
+                    IDriver driver = drivers.retrieve();
+
+                    if (!driver.getSchedule().findKey(timeSlot)) {
+                        availableDrivers.insert(driver);
+                    }
+
+                    if (drivers.last()) {
+                        break;
+                    }
+
+                    drivers.findNext();
+        }
+        }
+        }
+        return availableDrivers;
     }
 
     @Override
     public LinkedList<IRide> searchRidesByPickupLocation(String pickupLocation) {
         // TODO (Nawaf bin Jurayyan)
-        return null;
+        if (ridesByPickupLocation.findKey(pickupLocation)) {
+            return ridesByPickupLocation.retrieve().inOrder();
+        }
+        return new LinkedList<IRide>();
     }
 
     @Override
-    public LinkedList<IRide> getAllRidesAlphabetically() {
-        // TODO (Nawaf bin Jurayyan)
-        return null;
-    }
+public LinkedList<IRide> getAllRidesAlphabetically() {
+    return collectRides(ridesByPickupLocation.inOrder());
+}
 
     @Override
-    public LinkedList<IRide> searchRidesByPickupTimeRange(IDateTime from, IDateTime to) {
-        // TODO (Nawaf bin Jurayyan)
-        return null;
+public LinkedList<IRide> searchRidesByPickupTimeRange(
+        IDateTime from, IDateTime to) {
+
+    return collectRides(
+        ridesByPickupTime.rangeSearch(from, to)
+    );
+}
+
+private LinkedList<IRide> collectRides(
+        LinkedList<IBST<Integer, IRide>> groups) {
+
+    LinkedList<IRide> result = new LinkedList<>();
+
+    if (groups.empty()) {
+        return result;
     }
+
+    groups.findFirst();
+
+    while (true) {
+        // Get this group's rides, sorted by ride ID.
+        LinkedList<IRide> rides = groups.retrieve().inOrder();
+
+        if (!rides.empty()) {
+            rides.findFirst();
+
+            while (true) {
+                result.insert(rides.retrieve());
+
+                if (rides.last()) {
+                    break;
+                }
+
+                rides.findNext();
+            }
+        }
+
+        if (groups.last()) {
+            break;
+        }
+
+        groups.findNext();
+    }
+
+    return result;
+}
 
     @Override
     public int nbKeyCompRiderById(int riderId) {
         // TODO (Nawaf bin Jurayyan)
-        return 0;
-    }
+      
+    return ridersById.nbKeyComp(riderId);
+}
 
     @Override
     public int indexSize(IndexName index) {
-        // TODO (Nawaf bin Jurayyan)
-        return 0;
+    switch (index) {
+        case RIDERS_BY_ID:
+            return ridersById.size();
+        case RIDERS_BY_NAME:
+            return ridersByName.size();
+        case RIDERS_BY_HOME_CITY:
+            return ridersByHomeCity.size();
+        case DRIVERS_BY_ID:
+            return driversById.size();
+        case DRIVERS_BY_PLATE:
+            return driversByPlate.size();
+        case DRIVERS_BY_VEHICLE_TYPE:
+            return driversByVehicleType.size();
+        case RIDES_BY_ID:
+            return ridesById.size();
+        case RIDES_BY_PICKUP_LOCATION:
+            return ridesByPickupLocation.size();
+        case RIDES_BY_PICKUP_TIME:
+            return ridesByPickupTime.size();
+        default:
+            throw new IllegalArgumentException("Invalid index name");
     }
+}
 
-    @Override
-    public int indexHeight(IndexName index) {
-        // TODO (Nawaf bin Jurayyan)
-        return 0;
+@Override
+public int indexHeight(IndexName index) {
+    switch (index) {
+        case RIDERS_BY_ID:
+            return ridersById.height();
+        case RIDERS_BY_NAME:
+            return ridersByName.height();
+        case RIDERS_BY_HOME_CITY:
+            return ridersByHomeCity.height();
+        case DRIVERS_BY_ID:
+            return driversById.height();
+        case DRIVERS_BY_PLATE:
+            return driversByPlate.height();
+        case DRIVERS_BY_VEHICLE_TYPE:
+            return driversByVehicleType.height();
+        case RIDES_BY_ID:
+            return ridesById.height();
+        case RIDES_BY_PICKUP_LOCATION:
+            return ridesByPickupLocation.height();
+        case RIDES_BY_PICKUP_TIME:
+            return ridesByPickupTime.height();
+        default:
+            throw new IllegalArgumentException("Invalid index name");
     }
+}
 
     // ======================= Mohammed Saud Altamimi =======================
         @Override
