@@ -5,10 +5,13 @@
  *   Mohammed Saud Altamimi: scheduling, cancelRide + deleteRide, getSharedRideParticipants
  * This class never prints. All input and output is in Main.
  */
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.io.FileReader;
 import java.util.Scanner;
 
+public class RideSharingSystem implements IRideSharingSystem {
 
 // Riders
 private IBST<Integer, IRider> ridersById = new BST<Integer, IRider>();
