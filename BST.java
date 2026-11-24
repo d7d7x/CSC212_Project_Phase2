@@ -139,7 +139,7 @@ public boolean removeKey(K key) {
     public LinkedList<T> inOrder() {
        // TODO (Nawaf bin Jurayyan)
         if(root == null)
-        return null;
+        return new LinkedList<>(); // empty list, not null
     LinkedList<T> list = new LinkedList<>();
     inOrderRec(root, list);
      return list;
@@ -156,7 +156,7 @@ public boolean removeKey(K key) {
     public LinkedList<T> rangeSearch(K low, K high) {
         // TODO (Nawaf bin Jurayyan)
       if(root == null)
-        return null;
+        return new LinkedList<>(); // empty list, not null
     LinkedList<T> list = new LinkedList<>();
     rangeSearchRec(root, low, high, list);
     return list;

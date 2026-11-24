@@ -48,7 +48,8 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    // Abdulrahman
+                    // Abdulrahman: all riders, sorted by ID.
+                    printResults(system.getAllRiders());
                     break;
                 case 2: {
                     // Nawaf: search for a rider and show search comparisons.
@@ -72,11 +73,16 @@ public class Main {
                     break;
                 }
 
-                case 3:
-                    // Abdulrahman
+                case 3: {
+                    // Abdulrahman: riders who live in the city, sorted by ID.
+                    System.out.print("Enter the home city: ");
+                    String homeCity = input.nextLine().trim();
+                    printResults(system.searchRidersByHomeCity(homeCity));
                     break;
+                }
                 case 4:
-                    // Abdulrahman
+                    // Abdulrahman: all rides sorted by pickup location, then by ride ID.
+                    printResults(system.getAllRidesAlphabetically());
                     break;
                 case 5:{ 
                     System.out.print("1. Rider or 2. Driver? ");
@@ -133,9 +139,37 @@ public class Main {
                     break;
                 }
 
-                case 7:
-                    // Abdulrahman
+                case 7: {
+                    // Abdulrahman: add a new rider.
+                    try {
+                        System.out.print("Enter the rider ID: ");
+                        int riderId = Integer.parseInt(input.nextLine().trim());
+
+                        System.out.print("Enter the name: ");
+                        String name = input.nextLine().trim();
+
+                        System.out.print("Enter the email: ");
+                        String email = input.nextLine().trim();
+
+                        System.out.print("Enter the phone number (10 digits): ");
+                        String phoneNumber = input.nextLine().trim();
+
+                        System.out.print("Enter the home city: ");
+                        String homeCity = input.nextLine().trim();
+
+                        IRider rider = new Rider(riderId, name, email, phoneNumber, homeCity);
+                        if (system.addRider(rider)) {
+                            System.out.println("Rider added.");
+                        } else {
+                            System.out.println("A rider with this ID already exists.");
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid rider ID. Enter a whole number.");
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid rider: " + e.getMessage());
+                    }
                     break;
+                }
                 case 8: {
                     // Nawaf: pickup times are included at both range boundaries.
                     try {
@@ -261,9 +295,21 @@ public class Main {
                     }
                     break;
                 }
-                case 12:
-                    // Abdulrahman
+                case 12: {
+                    // Abdulrahman: remove a rider and update their rides.
+                    System.out.print("Enter the rider ID: ");
+                    try {
+                        int riderId = Integer.parseInt(input.nextLine().trim());
+                        if (system.removeRider(riderId)) {
+                            System.out.println("Rider removed.");
+                        } else {
+                            System.out.println("Rider not found.");
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid rider ID. Enter a whole number.");
+                    }
                     break;
+                }
                 case 0:
                     return;
                 default:
