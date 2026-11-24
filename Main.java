@@ -4,11 +4,20 @@
  *   Nawaf bin Jurayyan: options 2, 6, 8, 9
  *   Mohammed Saud Altamimi: options 5, 10, 11, 0
  */
+import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        // TODO (Abdulrahman Aldawood): load riders_100.csv, drivers_30.csv, rides_40.csv in this order and print the counts
-        // TODO (Abdulrahman Aldawood): menu loop and the date reader
+        // Shared setup required by all menu options.
+        Scanner input = new Scanner(System.in);
+        IRideSharingSystem system = new RideSharingSystem();
+
+        int ridersLoaded = system.loadRidersFromCSV("riders_100.csv");
+        int driversLoaded = system.loadDriversFromCSV("drivers_30.csv");
+        int ridesLoaded = system.loadRidesFromCSV("rides_40.csv");
+        printLoadResult("riders_100.csv", ridersLoaded);
+        printLoadResult("drivers_30.csv", driversLoaded);
+        printLoadResult("rides_40.csv", ridesLoaded);
         while (true) {
             System.out.println("\n1. Show all riders");
             System.out.println("2. Search for a rider by ID and show key comparisons");
@@ -25,16 +34,44 @@ public class Main {
             System.out.println("0. Exit");
             System.out.print("Choose an option: ");
 
-            int choice = input.nextInt();
-            input.nextLine(); // Consume the newline before reading text input.
+            if (!input.hasNextLine()) {
+                return;
+            }
+
+            int choice;
+            try {
+                choice = Integer.parseInt(input.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid option. Enter a number from 0 to 12.");
+                continue;
+            }
 
             switch (choice) {
                 case 1:
                     // Abdulrahman
                     break;
-                case 2:
-                    // Nawaf
+                case 2: {
+                    // Nawaf: search for a rider and show search comparisons.
+                    System.out.print("Enter the rider ID: ");
+                    try {
+                        int riderId = Integer.parseInt(input.nextLine().trim());
+                        IRider rider = system.searchRiderById(riderId);
+
+                        if (rider == null) {
+                            System.out.println("Rider not found.");
+                        } else {
+                            System.out.println(rider);
+                        }
+
+                        // An unsuccessful search still visits nodes.
+                        System.out.println("Key comparisons: "
+                                + system.nbKeyCompRiderById(riderId));
+                    } catch (NumberFormatException e) {
+                        System.out.println("Invalid rider ID. Enter a whole number.");
+                    }
                     break;
+                }
+
                 case 3:
                     // Abdulrahman
                     break;
@@ -81,18 +118,67 @@ public class Main {
                     System.out.println(rides.retrieve()); // Print the last ride.
                     break;
                 }
-                case 6:
-                    // Nawaf
+                case 6: {
+                    // Nawaf: statistics of the nine outer index trees.
+                    System.out.printf("%-30s %8s %8s %12s%n",
+                            "Index", "Size", "Height", "Min height");
+
+                    for (IndexName index : IndexName.values()) {
+                        int size = system.indexSize(index);
+                        int height = system.indexHeight(index);
+
+                        System.out.printf("%-30s %8d %8d %12d%n",
+                                index, size, height, minimumHeight(size));
+                    }
                     break;
+                }
+
                 case 7:
                     // Abdulrahman
                     break;
-                case 8:
-                    // Nawaf
+                case 8: {
+                    // Nawaf: pickup times are included at both range boundaries.
+                    try {
+                        System.out.print("Enter the range start (MM/DD/YYYY HH:MM): ");
+                        IDateTime from = readDateTime(input);
+
+                        System.out.print("Enter the range end (MM/DD/YYYY HH:MM): ");
+                        IDateTime to = readDateTime(input);
+
+                        if (from.compareTo(to) > 0) {
+                            System.out.println("The range start must be at or before the range end.");
+                            break;
+                        }
+
+                        printResults(system.searchRidesByPickupTimeRange(from, to));
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid date/time. Use MM/DD/YYYY HH:MM.");
+                    }
                     break;
-                case 9:
-                    // Nawaf
+                }
+
+                case 9: {
+                    // Nawaf: drivers of the requested type who are free for the slot.
+                    try {
+                        System.out.println("Vehicle types: SEDAN, LUXURY_SEDAN, SUV, VAN");
+                        System.out.print("Enter the vehicle type: ");
+                        VehicleType vehicleType = VehicleType.valueOf(
+                                input.nextLine().trim().toUpperCase(java.util.Locale.ROOT));
+
+                        System.out.print("Enter the slot start (MM/DD/YYYY HH:MM): ");
+                        IDateTime start = readDateTime(input);
+
+                        System.out.print("Enter the slot end (MM/DD/YYYY HH:MM): ");
+                        IDateTime end = readDateTime(input);
+
+                        ITimeSlot timeSlot = new TimeSlot(start, end);
+                        printResults(system.findAvailableDrivers(timeSlot, vehicleType));
+                    } catch (IllegalArgumentException e) {
+                        System.out.println("Invalid vehicle type, date/time, or time slot.");
+                    }
                     break;
+                }
+
                 case 10: {
                     System.out.print("1. Private or 2. Shared? ");
                     int type = input.nextInt();
@@ -183,6 +269,66 @@ public class Main {
                 default:
                     System.out.println("Invalid option.");
             }
+        }
+    }
+
+    // Shared date reader, also used by Mohammed's option 10.
+    private static IDateTime readDateTime(Scanner input) {
+        String text = input.nextLine().trim();
+        if (!text.matches("[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9]{2}:[0-9]{2}")) {
+            throw new IllegalArgumentException("Invalid date/time format");
+        }
+
+        int month = Integer.parseInt(text.substring(0, 2));
+        int day = Integer.parseInt(text.substring(3, 5));
+        int year = Integer.parseInt(text.substring(6, 10));
+        int hour = Integer.parseInt(text.substring(11, 13));
+        int minute = Integer.parseInt(text.substring(14, 16));
+
+        IDateTime dateTime = new DateTime(year, month, day, hour, minute);
+        int[] daysInMonth = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+        boolean leapYear = year % 400 == 0 || (year % 4 == 0 && year % 100 != 0);
+        int maxDay = daysInMonth[month - 1];
+        if (month == 2 && leapYear) {
+            maxDay++;
+        }
+        if (day > maxDay) {
+            throw new IllegalArgumentException("Invalid calendar date");
+        }
+        return dateTime;
+    }
+
+    // ceil(log2(size + 1)), computed with integers to avoid rounding errors.
+    private static int minimumHeight(int size) {
+        int height = 0;
+        while (size > 0) {
+            height++;
+            size /= 2;
+        }
+        return height;
+    }
+
+    // Prints returned data without changing their order.
+    private static <T> void printResults(LinkedList<T> results) {
+        if (results.empty()) {
+            System.out.println("No results.");
+            return;
+        }
+        results.findFirst();
+        while (true) {
+            System.out.println(results.retrieve());
+            if (results.last()) {
+                break;
+            }
+            results.findNext();
+        }
+    }
+
+    private static void printLoadResult(String fileName, int loaded) {
+        if (loaded == -1) {
+            System.out.println("Could not open " + fileName + ".");
+        } else {
+            System.out.println(fileName + ": " + loaded + " records loaded.");
         }
     }
 }
