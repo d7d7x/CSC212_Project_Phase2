@@ -85,7 +85,6 @@ private int nextRideId = 1;
         }
     }
 
-    // ======================= Abdulrahman Aldawood =======================
 @Override
 public int loadRidersFromCSV(String ridersFilePath) {
     BufferedReader br;
@@ -157,9 +156,37 @@ public boolean addRider(IRider rider) {
 
     @Override
     public boolean removeRider(int riderId) {
-        // TODO (Abdulrahman Aldawood)
+    if (!ridersById.findKey(riderId))
         return false;
+    IRider rider = ridersById.retrieve();
+
+    // handle every ride the rider booked
+    LinkedList<IRide> rides = rider.getSchedule().inOrder();
+    if (!rides.empty()) {
+        rides.findFirst();
+        while (true) {
+            IRide ride = rides.retrieve();
+            if (ride instanceof IPrivateRide) {
+                deleteRide(ride); // private ride can't exist without its rider
+            } else if (ride instanceof ISharedRide) {
+                ISharedRide shared = (ISharedRide) ride;
+                shared.removeParticipantById(riderId);
+                rider.getSchedule().removeKey(ride.getTimeSlot());
+                if (shared.isEmpty())
+                    deleteRide(ride); // no riders left
+            }
+            if (rides.last()) break;
+            rides.findNext();
+        }
     }
+
+    // remove the rider from the rider indexes
+    ridersById.removeKey(riderId);
+    removeFromInnerBST(ridersByName, rider.getName(), riderId);
+    removeFromInnerBST(ridersByHomeCity, rider.getHomeCity(), riderId);
+    return true;
+}
+
 
 @Override
 public LinkedList<IRide> searchRidesByRiderName(String riderName) {
@@ -171,6 +198,7 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     riders.findFirst();
     while (true) {
+        // make a LinkedList of the current riders booked rides also sorted by time slot
         LinkedList<IRide> rides = riders.retrieve().getSchedule().inOrder();
         if (!rides.empty()) {
             rides.findFirst();
