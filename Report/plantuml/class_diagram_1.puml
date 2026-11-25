@@ -1,0 +1,214 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classFontStyle bold
+skinparam classBackgroundColor #FFFFFF
+skinparam classBorderColor #2B4A7E
+skinparam interfaceBackgroundColor #EEF3FB
+skinparam enumBackgroundColor #EEF3FB
+skinparam ArrowColor #333333
+skinparam classFontSize 13
+skinparam classAttributeFontName Consolas
+skinparam classAttributeFontSize 11
+skinparam defaultFontName Segoe UI
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 60
+hide empty members
+hide circle
+
+title Data structures and model
+
+interface "IBST<K extends Comparable<K>  T>" as IBST
+class "LinkedList<T>" as LinkedList {
+  - head: Node<T>
+  - current: Node<T>
+  - size: int
+  --
+  + LinkedList()
+  + empty(): boolean
+  + full(): boolean
+  + last(): boolean
+  + findFirst(): void
+  + findNext(): void
+  + retrieve(): T
+  + update(val: T): void
+  + insert(val: T): void
+  + insertFirst(val: T): void
+  + remove(): void
+  + find(key: T): boolean
+  + size(): int
+}
+class "Node<T>" as Node {
+  + data: T
+  + next: Node<T>
+  --
+  + Node()
+  + Node(val: T)
+}
+class "BST<K extends Comparable<K>  T>" as BST {
+  + root: BSTNode<K  T>
+  + current: BSTNode<K  T>
+  + size: int
+  --
+  + BST()
+  + empty(): boolean
+  + size(): int
+  + findKey(key: K): boolean
+  + retrieve(): T
+  + insert(key: K  data: T): boolean
+  + removeKey(key: K): boolean
+  + inOrder(): LinkedList<T>
+  + rangeSearch(low: K  high: K): LinkedList<T>
+  + height(): int
+  + nbKeyComp(key: K): int
+  - inOrderRec(node: BSTNode<K  T>  list: LinkedList<T>): void
+  - rangeSearchRec(node: BSTNode<K  T>  low: K  high: K  list: LinkedList<T>): void
+  - numberOfComparnods(node: BSTNode<K  T>  key: K): int
+  - recHeight(node: BSTNode<K  T>): int
+}
+class "BSTNode<K extends Comparable<K>  T>" as BSTNode {
+  + key: K
+  + data: T
+  + left: BSTNode<K  T>
+  + right: BSTNode<K  T>
+  --
+  + BSTNode()
+  + BSTNode(key: K  data: T)
+  + BSTNode(key: K  data: T  left: BSTNode<K  T>  right: BSTNode<K  T>)
+}
+enum "VehicleType" as VehicleType {
+  SEDAN
+  LUXURY_SEDAN
+  SUV
+  VAN
+}
+interface "IPerson" as IPerson
+abstract class "Person" as Person {
+  - id: int
+  - name: String
+  - phoneNumber: String
+  - schedule: BST<ITimeSlot  IRide>
+  --
+  + Person(id: int  name: String  phoneNumber: String)
+  + getId(): int
+  + getName(): String
+  + getPhoneNumber(): String
+  + setPhoneNumber(phoneNumber: String): void
+  + getSchedule(): IBST<ITimeSlot  IRide>
+  - setId(id: int): void
+  - setName(name: String): void
+}
+interface "IRider" as IRider
+class "Rider" as Rider {
+  - email: String
+  - homeCity: String
+  --
+  + Rider(id: int  name: String  email: String  phoneNumber: String  homeCity: String)
+  + getEmail(): String
+  + getHomeCity(): String
+  + compareTo(other: IRider): int
+  + toString(): String
+}
+interface "IDriver" as IDriver
+class "Driver" as Driver {
+  - vehiclePlate: String
+  - vehicleType: VehicleType
+  --
+  + Driver(id: int  name: String  phoneNumber: String  vehiclePlate: String  vehicleType: VehicleType)
+  - setVehiclePlate(vehiclePlate: String): void
+  - setVehicleType(vehicleType: VehicleType): void
+  + getVehiclePlate(): String
+  + getVehicleType(): VehicleType
+  + compareTo(other: IDriver): int
+  + toString(): String
+}
+interface "ITimeSlot" as ITimeSlot
+class "TimeSlot" as TimeSlot {
+  - start: IDateTime <<readOnly>>
+  - end: IDateTime <<readOnly>>
+  --
+  + TimeSlot(start: IDateTime  end: IDateTime)
+  + getStart(): IDateTime
+  + getEnd(): IDateTime
+  + compareTo(other: ITimeSlot): int
+  + toString(): String
+}
+interface "IRide" as IRide
+abstract class "Ride" as Ride {
+  - rideId: int <<readOnly>>
+  - pickupLocation: String <<readOnly>>
+  - dropoffLocation: String <<readOnly>>
+  - timeSlot: ITimeSlot <<readOnly>>
+  - driver: IDriver <<readOnly>>
+  --
+  + Ride(rideId: int  pickupLocation: String  dropoffLocation: String  timeSlot: ITimeSlot  driver: IDriver)
+  + getRideId(): int
+  + getPickupLocation(): String
+  + getDropoffLocation(): String
+  + getTimeSlot(): ITimeSlot
+  + getDriver(): IDriver
+  {abstract} + hasRider(riderId: int): boolean
+  + toString(): String
+  + compareTo(other: IRide): int
+}
+interface "IPrivateRide" as IPrivateRide
+class "PrivateRide" as PrivateRide {
+  - rider: IRider <<readOnly>>
+  --
+  + PrivateRide(rideId: int  pickupLocation: String  dropoffLocation: String  timeSlot: ITimeSlot  rider: IRider  driver: IDriver)
+  + getRider(): IRider
+  + hasRider(riderId: int): boolean
+}
+interface "ISharedRide" as ISharedRide
+class "SharedRide" as SharedRide {
+  - participants: BST<Integer  IRider> <<readOnly>>
+  --
+  + SharedRide(rideId: int  pickupLocation: String  dropoffLocation: String  timeSlot: ITimeSlot  driver: IDriver)
+  + getParticipants(): LinkedList<IRider>
+  + addParticipant(rider: IRider): boolean
+  + removeParticipantById(riderId: int): boolean
+  + isEmpty(): boolean
+  + hasRider(riderId: int): boolean
+}
+interface "IDateTime" as IDateTime
+class "DateTime" as DateTime {
+  - year: int <<readOnly>>
+  - month: int <<readOnly>>
+  - day: int <<readOnly>>
+  - hour: int <<readOnly>>
+  - minute: int <<readOnly>>
+  --
+  + DateTime(year: int  month: int  day: int  hour: int  minute: int)
+  + getYear(): int
+  + getMonth(): int
+  + getDay(): int
+  + getHour(): int
+  + getMinute(): int
+  + format(): String
+  + compareTo(other: IDateTime): int
+}
+BST .up.|> IBST
+BST "1" *-down-> "root 0 to 1" BSTNode
+BST ..> LinkedList : «use»
+LinkedList "1" *-down-> "head 0 to 1" Node
+Person .up.|> IPerson
+Person "1" *-down-> "schedule 1" BST
+Rider -up-|> Person
+Rider .up.|> IRider
+IRider -up-|> IPerson
+Driver -up-|> Person
+Driver .up.|> IDriver
+IDriver -up-|> IPerson
+Driver --> "vehicleType 1" VehicleType
+TimeSlot .up.|> ITimeSlot
+TimeSlot --> "start  end  2" IDateTime
+DateTime .up.|> IDateTime
+Ride .up.|> IRide
+PrivateRide -up-|> Ride
+PrivateRide .up.|> IPrivateRide
+IPrivateRide -up-|> IRide
+SharedRide -up-|> Ride
+SharedRide .up.|> ISharedRide
+ISharedRide -up-|> IRide
+@enduml
