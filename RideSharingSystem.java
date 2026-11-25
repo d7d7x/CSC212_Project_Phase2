@@ -5,10 +5,8 @@
  *   Mohammed Saud Altamimi: scheduling, cancelRide + deleteRide, getSharedRideParticipants
  * This class never prints. All input and output is in Main.
  */
-import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.util.Scanner;
 
 public class RideSharingSystem implements IRideSharingSystem {
@@ -365,7 +363,7 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
     int hour = Integer.parseInt(time[0]);
     int minute = Integer.parseInt(time[1]);
 
-    // Checks numeric ranges, including month 1–12.
+    // Checks numeric ranges, including month 1 to 12.
     IDateTime result = new DateTime(year, month, day, hour, minute);
 
     int[] daysInMonth = {
