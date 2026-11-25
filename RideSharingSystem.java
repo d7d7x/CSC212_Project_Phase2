@@ -87,44 +87,62 @@ private int nextRideId = 1;
 
 @Override
 public int loadRidersFromCSV(String ridersFilePath) {
-    BufferedReader br;
-    try {
-        br = new BufferedReader(new FileReader(ridersFilePath));
-    } catch (Exception e) {
+    if (ridersFilePath == null) {
         return -1;
     }
 
-    int count = 0;
-    try {
-        String line = br.readLine();
-        while (line != null) {
-            try {
-                String[] p = line.split(",");
-                int id = Integer.parseInt(p[0].trim());
-                String name = p[1].trim(); // "  Ali  ".trim() become "Ali"
-                String email = p[2].trim();
-                String phone = p[3].trim();
-                String city = p[4].trim();
+    int loaded = 0;
 
-                if (addRider(new Rider(id, name, email, phone, city)))
-                    count++;
-            } catch (Exception e) {
+    try (Scanner file = new Scanner(new File(ridersFilePath))) {
+        while (file.hasNextLine()) {
+            String[] fields = file.nextLine().split(",", -1);
+
+            if (fields.length != 5) {
+                continue;
             }
-            line = br.readLine();
+
+            try {
+                int id = Integer.parseInt(fields[0].trim());
+                String name = fields[1].trim();
+                String email = fields[2].trim();
+                String phone = fields[3].trim();
+                String city = fields[4].trim();
+
+                Rider rider = new Rider(id, name, email, phone, city);
+
+                if (addRider(rider)) {
+                    loaded++;
+                }
+            } catch (IllegalArgumentException e) {
+                // Skip this invalid record.
+            }
         }
-        br.close();
-    } catch (Exception e) {
+    } catch (FileNotFoundException e) {
+        return -1;
     }
-    return count;
+
+    return loaded;
 }
 
 @Override
 public boolean addRider(IRider rider) {
-    if (rider == null || ridersById.findKey(rider.getId()))
+    if (rider == null) {
         return false;
-    ridersById.insert(rider.getId(), rider);
-    addToInnerBST(ridersByName, rider.getName(), rider.getId(), rider);
-    addToInnerBST(ridersByHomeCity, rider.getHomeCity(), rider.getId(), rider);
+    }
+
+    int id = rider.getId();
+    String name = rider.getName();
+    String city = rider.getHomeCity();
+
+    // Validate before changing any index.
+    if (name == null || city == null || ridersById.findKey(id)) {
+        return false;
+    }
+
+    ridersById.insert(id, rider);
+    addToInnerBST(ridersByName, name, id, rider);
+    addToInnerBST(ridersByHomeCity, city, id, rider);
+
     return true;
 }
 
@@ -323,7 +341,11 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
     return loaded;
     }
 
-    private IDateTime parseCSVDateTime(String text) {
+   private IDateTime parseCSVDateTime(String text) {
+    if (text == null) {
+        throw new IllegalArgumentException("Date/time cannot be null");
+    }
+
     String[] parts = text.trim().split("\\s+");
 
     if (parts.length != 2) {
@@ -343,7 +365,28 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
     int hour = Integer.parseInt(time[0]);
     int minute = Integer.parseInt(time[1]);
 
-    return new DateTime(year, month, day, hour, minute);
+    // Checks numeric ranges, including month 1–12.
+    IDateTime result = new DateTime(year, month, day, hour, minute);
+
+    int[] daysInMonth = {
+        31, 28, 31, 30, 31, 30,
+        31, 31, 30, 31, 30, 31
+    };
+
+    boolean leapYear = year % 400 == 0
+            || (year % 4 == 0 && year % 100 != 0);
+
+    int maxDay = daysInMonth[month - 1];
+
+    if (month == 2 && leapYear) {
+        maxDay++;
+    }
+
+    if (day > maxDay) {
+        throw new IllegalArgumentException("Invalid calendar date");
+    }
+
+    return result;
 }
 
 
