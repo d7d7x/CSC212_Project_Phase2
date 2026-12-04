@@ -10,7 +10,7 @@ public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
     public BSTNode<K, T> root; 
     public BSTNode<K, T> current;
     public int size;
-    // ======================= Abdulrahman Aldawood =======================
+    // abdulrahman aldawood
     public BST() {
         root = current = null;
         size = 0;
@@ -95,7 +95,7 @@ public boolean removeKey(K key) {
     }
     if (p == null)
         return false;
-    else{// we faound what we wants to delete
+    else{// we found what we want to delete
         
         // case 3
         if(p.left != null && p.right != null){
@@ -134,7 +134,7 @@ public boolean removeKey(K key) {
 
 
 
-    // ======================= Nawaf bin Jurayyan =======================
+    // nawaf bin jurayyan
     @Override
     public LinkedList<T> inOrder() {
         if(root == null)
@@ -194,7 +194,7 @@ public boolean removeKey(K key) {
         else
             return 1+ numberOfComparnods(node.right, key);
     }
-    // ======================= Mohammed Saud Altamimi =======================
+    // mohammed saud altamimi
     @Override
     public int height() {
         return recHeight(root);

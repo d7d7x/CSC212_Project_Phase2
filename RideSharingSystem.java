@@ -155,7 +155,7 @@ public boolean addRider(IRider rider) {
     public LinkedList<IRider> searchRidersByName(String fullName) {
         if(ridersByName.findKey(fullName))
             return ridersByName.retrieve().inOrder();
-        return new LinkedList<>(); // not null because retrun type is linkedlist not single rider
+        return new LinkedList<>(); // not null because return type is linkedlist not single rider
     }
 
     @Override
@@ -231,7 +231,7 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
     return temp.inOrder();
 }
 
-    // ======================= Nawaf bin Jurayyan =======================
+    // nawaf bin jurayyan
     @Override
     public int loadDriversFromCSV(String driversFilePath) {
         if (driversFilePath == null) {
@@ -620,7 +620,7 @@ public int indexHeight(IndexName index) {
     }
 }
 
-    // ======================= Mohammed Saud Altamimi =======================
+    // mohammed saud altamimi
         @Override
         public int schedulePrivateRide(String pickupLocation, String dropoffLocation,   ITimeSlot timeSlot, int riderId, int driverId) {
             // null keys cannot go into the indexes, so reject them before changing anything
