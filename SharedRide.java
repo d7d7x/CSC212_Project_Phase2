@@ -1,6 +1,6 @@
 /*
- * Owner: Mohammed Saud Altamimi
- * Participants are kept in a BST<Integer, IRider> keyed by rider ID.
+ * owner: mohammed saud altamimi
+ * participants are kept in a bst<integer irider> keyed by rider id
  */
 public class SharedRide extends Ride implements ISharedRide {
     private final BST<Integer, IRider> participants;

@@ -1,14 +1,14 @@
 /*
- * Shared file. The owner of each menu option is written next to it.
- *   Abdulrahman Aldawood: menu loop, start-up loading, MM/DD/YYYY HH:MM date reader, options 1, 3, 4, 7, 12
- *   Nawaf bin Jurayyan: options 2, 6, 8, 9
- *   Mohammed Saud Altamimi: options 5, 10, 11, 0
+ * shared file the owner of each menu option is written next to it
+ *   abdulrahman aldawood: menu loop start-up loading mm/dd/yyyy hh:mm date reader options 1 3 4 7 12
+ *   nawaf bin jurayyan: options 2 6 8 9
+ *   mohammed saud altamimi: options 5 10 11 0
  */
 import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-        // Shared setup required by all menu options.
+        // shared setup required by all menu options
         Scanner input = new Scanner(System.in);
         IRideSharingSystem system = new RideSharingSystem();
 
@@ -49,11 +49,11 @@ public class Main {
             try {
             switch (choice) {
                 case 1:
-                    // Abdulrahman: all riders, sorted by ID.
+                    // abdulrahman: all riders sorted by id
                     printResults(system.getAllRiders());
                     break;
                 case 2: {
-                    // Nawaf: search for a rider and show search comparisons.
+                    // nawaf: search for a rider and show search comparisons
                     System.out.print("Enter the rider ID: ");
                     try {
                         int riderId = Integer.parseInt(input.nextLine().trim());
@@ -65,7 +65,7 @@ public class Main {
                             System.out.println(rider);
                         }
 
-                        // An unsuccessful search still visits nodes.
+                        // an unsuccessful search still visits nodes
                         System.out.println("Key comparisons: "
                                 + system.nbKeyCompRiderById(riderId));
                     } catch (NumberFormatException e) {
@@ -75,14 +75,14 @@ public class Main {
                 }
 
                 case 3: {
-                    // Abdulrahman: riders who live in the city, sorted by ID.
+                    // abdulrahman: riders who live in the city sorted by id
                     System.out.print("Enter the home city: ");
                     String homeCity = input.nextLine().trim();
                     printResults(system.searchRidersByHomeCity(homeCity));
                     break;
                 }
                 case 4:
-                    // Abdulrahman: all rides sorted by pickup location, then by ride ID.
+                    // abdulrahman: all rides sorted by pickup location then by ride id
                     printResults(system.getAllRidesAlphabetically());
                     break;
                 case 5:{ 
@@ -120,12 +120,12 @@ public class Main {
                         System.out.println(rides.retrieve());
                         rides.findNext();
                     }
-                    System.out.println(rides.retrieve()); // Print the last ride.
+                    System.out.println(rides.retrieve()); // print the last ride
                     break;
                 }
                 case 6: {
-                    // Nawaf: statistics of the nine outer index trees.
-                    // Locale.ROOT keeps the digits in English on an Arabic Windows locale
+                    // nawaf: statistics of the nine outer index trees
+                    // locale root keeps the digits in english on an arabic windows locale
                     System.out.printf(java.util.Locale.ROOT, "%-30s %8s %8s %12s%n",
                             "Index", "Size", "Height", "Min height");
 
@@ -140,7 +140,7 @@ public class Main {
                 }
 
                 case 7: {
-                    // Abdulrahman: add a new rider.
+                    // abdulrahman: add a new rider
                     try {
                         System.out.print("Enter the rider ID: ");
                         int riderId = Integer.parseInt(input.nextLine().trim());
@@ -171,7 +171,7 @@ public class Main {
                     break;
                 }
                 case 8: {
-                    // Nawaf: pickup times are included at both range boundaries.
+                    // nawaf: pickup times are included at both range boundaries
                     try {
                         System.out.print("Enter the range start (MM/DD/YYYY HH:MM): ");
                         IDateTime from = readDateTime(input);
@@ -192,7 +192,7 @@ public class Main {
                 }
 
                 case 9: {
-                    // Nawaf: drivers of the requested type who are free for the slot.
+                    // nawaf: drivers of the requested type who are free for the slot
                     try {
                         System.out.println("Vehicle types: SEDAN, LUXURY_SEDAN, SUV, VAN");
                         System.out.print("Enter the vehicle type: ");
@@ -290,7 +290,7 @@ public class Main {
                     break;
                 }
                 case 12: {
-                    // Abdulrahman: remove a rider and update their rides.
+                    // abdulrahman: remove a rider and update their rides
                     System.out.print("Enter the rider ID: ");
                     try {
                         int riderId = Integer.parseInt(input.nextLine().trim());
@@ -310,18 +310,18 @@ public class Main {
                     System.out.println("Invalid option.");
             }
             } catch (NumberFormatException e) {
-                // A number was expected (an ID, a count, or a menu choice)
+                // a number was expected (an id a count or a menu choice)
                 System.out.println("Invalid input. Enter a whole number.");
             }
         }
     }
 
-    // Reads a whole line and turns it into an int, so bad input never breaks the Scanner
+    // reads a whole line and turns it into an int so bad input never breaks the scanner
     private static int readInt(Scanner input) {
         return Integer.parseInt(input.nextLine().trim());
     }
 
-    // Shared date reader, also used by Mohammed's option 10.
+    // shared date reader also used by mohammed's option 10
     private static IDateTime readDateTime(Scanner input) {
         String text = input.nextLine().trim();
         if (!text.matches("[0-9]{2}/[0-9]{2}/[0-9]{4} [0-9]{2}:[0-9]{2}")) {
@@ -347,7 +347,7 @@ public class Main {
         return dateTime;
     }
 
-    // ceil(log2(size + 1)), computed with integers to avoid rounding errors.
+    // ceil(log2(size + 1)) computed with integers to avoid rounding errors
     private static int minimumHeight(int size) {
         int height = 0;
         while (size > 0) {
@@ -357,7 +357,7 @@ public class Main {
         return height;
     }
 
-    // Prints returned data without changing their order.
+    // prints returned data without changing their order
     private static <T> void printResults(LinkedList<T> results) {
         if (results.empty()) {
             System.out.println("No results.");

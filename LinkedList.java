@@ -1,4 +1,4 @@
-// Reused unchanged from Phase 1. Only used for returning results.
+// reused unchanged from phase 1 only used for returning results
 public class LinkedList<T> {
 
     private Node<T> head;

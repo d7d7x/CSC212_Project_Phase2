@@ -39,7 +39,7 @@ public abstract class Person implements IPerson {
     public IBST<ITimeSlot, IRide> getSchedule() {
         return schedule;
     }
-    // ID and name are BST keys, so they are private and set only by the constructor
+    // id and name are bst keys so they are private and set only by the constructor
     private void setId(int id){
         this.id = id;
     }

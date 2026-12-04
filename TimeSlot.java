@@ -1,5 +1,5 @@
 /*
- * Owner: Mohammed Saud Altamimi
+ * owner: mohammed saud altamimi
  */
 public class TimeSlot implements ITimeSlot {
     private final IDateTime start;

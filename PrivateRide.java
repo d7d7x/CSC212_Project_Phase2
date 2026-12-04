@@ -1,5 +1,5 @@
 /*
- * Owner: Mohammed Saud Altamimi
+ * owner: mohammed saud altamimi
  */
 public class PrivateRide extends Ride implements IPrivateRide {
     private final IRider rider;

@@ -1,4 +1,4 @@
-// Reused unchanged from Phase 1.
+// reused unchanged from phase 1
 public class Node<T> {
     public T data;
     public Node<T> next;

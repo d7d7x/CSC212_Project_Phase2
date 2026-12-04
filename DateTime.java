@@ -1,4 +1,4 @@
-// Reused unchanged from Phase 1 (already done).
+// reused unchanged from phase 1 (already done)
 
 public class DateTime implements IDateTime {
     private final int year;
@@ -51,8 +51,8 @@ public class DateTime implements IDateTime {
 		}
 
 		@Override
-		// i did it like this so it first will check the biggest which is year if it's equal it will move to the next until 
-		// it reach the last 'minute' if it was equal the method will return 0 mean every date/time is equal 
+		// i did it like this so it first will check the biggest which is year if it's equal it will move to the next until
+		// it reach the last 'minute' if it was equal the method will return 0 mean every date/time is equal
 		public int compareTo(IDateTime other) {
 		    if (this.year != other.getYear()) {
 		        return Integer.compare(this.year, other.getYear());

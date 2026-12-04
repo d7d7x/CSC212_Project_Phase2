@@ -1,9 +1,9 @@
 /*
- * Shared file. The owner of each method is written above it.
- *   Abdulrahman Aldawood: skeleton, 9 index fields, BST-inside-BST helpers, riders
- *   Nawaf bin Jurayyan: drivers, loading drivers and rides, ride listings, statistics
- *   Mohammed Saud Altamimi: scheduling, cancelRide + deleteRide, getSharedRideParticipants
- * This class never prints. All input and output is in Main.
+ * shared file the owner of each method is written above it
+ *   abdulrahman aldawood: skeleton 9 index fields bst-inside-bst helpers riders
+ *   nawaf bin jurayyan: drivers loading drivers and rides ride listings statistics
+ *   mohammed saud altamimi: scheduling cancelride + deleteride getsharedrideparticipants
+ * this class never prints all input and output is in main
  */
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -11,17 +11,17 @@ import java.util.Scanner;
 
 public class RideSharingSystem implements IRideSharingSystem {
 
-// Riders
+// riders
 private IBST<Integer, IRider> ridersById = new BST<Integer, IRider>();
 private IBST<String, IBST<Integer, IRider>> ridersByName = new BST<String, IBST<Integer, IRider>>();
 private IBST<String, IBST<Integer, IRider>> ridersByHomeCity = new BST<String, IBST<Integer, IRider>>();
 
-// Drivers
+// drivers
 private IBST<Integer, IDriver> driversById = new BST<Integer, IDriver>();
 private IBST<String, IDriver> driversByPlate = new BST<String, IDriver>();
 private IBST<VehicleType, IBST<Integer, IDriver>> driversByVehicleType = new BST<VehicleType, IBST<Integer, IDriver>>();
 
-// Rides
+// rides
 private IBST<Integer, IRide> ridesById = new BST<Integer, IRide>();
 private IBST<String, IBST<Integer, IRide>> ridesByPickupLocation = new BST<String, IBST<Integer, IRide>>();
 private IBST<IDateTime, IBST<Integer, IRide>> ridesByPickupTime = new BST<IDateTime, IBST<Integer, IRide>>();  
@@ -112,7 +112,7 @@ public int loadRidersFromCSV(String ridersFilePath) {
                     loaded++;
                 }
             } catch (IllegalArgumentException e) {
-                // Skip this invalid record.
+                // skip this invalid record
             }
         }
     } catch (FileNotFoundException e) {
@@ -132,7 +132,7 @@ public boolean addRider(IRider rider) {
     String name = rider.getName();
     String city = rider.getHomeCity();
 
-    // Validate before changing any index.
+    // validate before changing any index
     if (name == null || city == null || ridersById.findKey(id)) {
         return false;
     }
@@ -214,13 +214,13 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     riders.findFirst();
     while (true) {
-        // make a LinkedList of the current riders booked rides also sorted by time slot
+        // make a linkedlist of the current riders booked rides also sorted by time slot
         LinkedList<IRide> rides = riders.retrieve().getSchedule().inOrder();
         if (!rides.empty()) {
             rides.findFirst();
             while (true) {
                 IRide ride = rides.retrieve();
-                temp.insert(ride.getRideId(), ride); // duplicate IDs are ignored
+                temp.insert(ride.getRideId(), ride); // duplicate ids are ignored
                 if (rides.last()) break;
                 rides.findNext();
             }
@@ -263,7 +263,7 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
                     loaded++;
                 }
             } catch (IllegalArgumentException e) {
-                // Skip an invalid record.
+                // skip an invalid record
             }
         }
     } catch (FileNotFoundException e) {
@@ -327,7 +327,7 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
                     loaded++;
                 }
             } catch (IllegalArgumentException e) {
-                // Skip an invalid record or time slot.
+                // skip an invalid record or time slot
             }
         }
     } catch (FileNotFoundException e) {
@@ -361,7 +361,7 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
     int hour = Integer.parseInt(time[0]);
     int minute = Integer.parseInt(time[1]);
 
-    // Checks numeric ranges, including month 1 to 12.
+    // checks numeric ranges including month 1 to 12
     IDateTime result = new DateTime(year, month, day, hour, minute);
 
     int[] daysInMonth = {
@@ -395,7 +395,7 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
     int id = driver.getId();
     String plate = driver.getVehiclePlate();
 
-    // Check uniqueness before changing any index.
+    // check uniqueness before changing any index
     if (driversById.findKey(id) ||
         driversByPlate.findKey(plate)) {
         return false;
@@ -535,7 +535,7 @@ private LinkedList<IRide> collectRides(
     groups.findFirst();
 
     while (true) {
-        // Get this group's rides, sorted by ride ID.
+        // get this group's rides sorted by ride id
         LinkedList<IRide> rides = groups.retrieve().inOrder();
 
         if (!rides.empty()) {
@@ -623,7 +623,7 @@ public int indexHeight(IndexName index) {
     // mohammed saud altamimi
         @Override
         public int schedulePrivateRide(String pickupLocation, String dropoffLocation,   ITimeSlot timeSlot, int riderId, int driverId) {
-            // null keys cannot go into the indexes, so reject them before changing anything
+            // null keys cannot go into the indexes so reject them before changing anything
             if (timeSlot == null || pickupLocation == null || dropoffLocation == null) {
             return -1;
         }

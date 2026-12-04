@@ -1,6 +1,6 @@
 /*
- * Owner: Mohammed Saud Altamimi
- * All fields final, no setters, compare by ride ID, toString includes the ride ID.
+ * owner: mohammed saud altamimi
+ * all fields final no setters compare by ride id tostring includes the ride id
  */
 public abstract class Ride implements IRide {
     private final int rideId;

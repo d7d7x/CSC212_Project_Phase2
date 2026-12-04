@@ -1,7 +1,7 @@
 /*
- * Owner: Nawaf bin Jurayyan
- * Plate must match [A-Z]{3}[0-9]{4} and type must not be null, otherwise
- * IllegalArgumentException. No plate/type setters, compare by ID.
+ * owner: nawaf bin jurayyan
+ * plate must match [a-z]{3}[0-9]{4} and type must not be null otherwise
+ * illegalargumentexception no plate/type setters compare by id
  */
 public class Driver extends Person implements IDriver {
 
@@ -18,7 +18,7 @@ public class Driver extends Person implements IDriver {
     }
     
   
-    // Plate and type are BST keys, so these setters are private and used only by the constructor
+    // plate and type are bst keys so these setters are private and used only by the constructor
     private void setVehiclePlate(String vehiclePlate){
     if(vehiclePlate == null ||! vehiclePlate.matches("[A-Z]{3}[0-9]{4}")){
         throw new  IllegalArgumentException("Plate must contain 3 uppercase letters followed by 4 digits.");}

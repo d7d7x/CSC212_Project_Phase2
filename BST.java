@@ -1,8 +1,8 @@
 /*
- * Shared file. The owner of each method is written above it.
- *   BST core (constructor, empty, size, findKey, retrieve, insert, removeKey): Abdulrahman Aldawood
- *   inOrder, rangeSearch, nbKeyComp: Nawaf bin Jurayyan
- *   height: Mohammed Saud Altamimi
+ * shared file the owner of each method is written above it
+ *   bst core (constructor empty size findkey retrieve insert removekey): abdulrahman aldawood
+ *   inorder rangesearch nbkeycomp: nawaf bin jurayyan
+ *   height: mohammed saud altamimi
  */
 public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
@@ -112,7 +112,7 @@ public boolean removeKey(K key) {
                 Pmin.left = min.right;
             
         }
-        else{ // case 1,2
+        else{ // case 1 2
             BSTNode<K,T> chiled;
             if(p.left != null)
                 chiled = p.left;
@@ -138,7 +138,7 @@ public boolean removeKey(K key) {
     @Override
     public LinkedList<T> inOrder() {
         if(root == null)
-        return new LinkedList<>(); // empty list, not null
+        return new LinkedList<>(); // empty list not null
     LinkedList<T> list = new LinkedList<>();
     inOrderRec(root, list);
      return list;
@@ -154,7 +154,7 @@ public boolean removeKey(K key) {
     @Override
     public LinkedList<T> rangeSearch(K low, K high) {
       if(root == null)
-        return new LinkedList<>(); // empty list, not null
+        return new LinkedList<>(); // empty list not null
     LinkedList<T> list = new LinkedList<>();
     rangeSearchRec(root, low, high, list);
     return list;
