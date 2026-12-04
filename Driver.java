@@ -5,14 +5,13 @@
  */
 public class Driver extends Person implements IDriver {
 
-    // TODO (Nawaf bin Jurayyan): fields vehiclePlate, vehicleType
+    // fields vehicle plate and vehicle type
 
     private String vehiclePlate;
     private VehicleType vehicleType;
 
     public Driver(int id, String name, String phoneNumber, String vehiclePlate, VehicleType vehicleType) {
         super(id, name, phoneNumber);
-        // TODO (Nawaf bin Jurayyan)
            
         setVehiclePlate(vehiclePlate);
          setVehicleType(vehicleType);
@@ -28,7 +27,6 @@ public class Driver extends Person implements IDriver {
 
     @Override
     public String getVehiclePlate() {
-        // TODO (Nawaf bin Jurayyan)
           return vehiclePlate;
     }
     
@@ -42,18 +40,15 @@ public class Driver extends Person implements IDriver {
 
     @Override
     public VehicleType getVehicleType() {
-        // TODO (Nawaf bin Jurayyan)
         return vehicleType;
     }
 
     @Override
     public int compareTo(IDriver other) {
-        // TODO (Nawaf bin Jurayyan)
           return  Integer.compare(getId(), other.getId());
     }
     
 
-    // TODO (Nawaf bin Jurayyan): toString()
     public String toString() {
         return "Driver ID: " + getId() + ", Name: " + getName()+ ", Phone: " + getPhoneNumber()
              + ", Plate: " + vehiclePlate + ", Vehicle type: " + vehicleType;

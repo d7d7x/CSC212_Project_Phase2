@@ -10,7 +10,7 @@ Fall 2026 · Deadline: **December 3, 2026**
 | `LinkedList.java`, `Node.java`, `DateTime.java` | Reused unchanged from Phase 1 |
 | `drivers_30.csv`, `riders_100.csv`, `rides_40.csv` | Input data, loaded in this order at start-up |
 
-Every class to write already exists as a stub that compiles. The owner's name is at the top of each file, and each method has a `// TODO (<name>)` comment:
+the owner's name is at the top of each file
 
 | File | Owner |
 |---|---|
@@ -36,7 +36,7 @@ Every class to write already exists as a stub that compiles. The owner's name is
 ### Mohammed: time slots + rides
 - **Classes:** `TimeSlot`, `Ride` (abstract, compare by ride ID, no setters), `PrivateRide`, `SharedRide` (participants in a `BST<Integer, IRider>`)
 - **BST:** `height()`
-- **System:** `schedulePrivateRide`, `scheduleSharedRide`, `cancelRide` + private `deleteRide(IRide)` helper (**deliver Nov 25**), `getSharedRideParticipants`
+- **System:** `schedulePrivateRide`, `scheduleSharedRide`, `cancelRide` + private `deleteRide(IRide)` helper, `getSharedRideParticipants`
 - **Main:** options 5, 10, 11, 0
 - **Report:** Q4 (time slots as keys), class diagram, Q1 rows for his methods
 
@@ -48,7 +48,7 @@ Every class to write already exists as a stub that compiles. The owner's name is
 - **Report:** Q3 (real tree shapes), Q1 rows, final assembly (PDF + ZIP, submit on LMS)
 
 ### Abdulrahman: BST core + riders + menu skeleton
-- **BST:** `BSTNode<K, T>` (fields `key`, `data`, `left`, `right`), BST core: `empty`, `size`, `findKey`, `retrieve`, `insert`, `removeKey` (**deliver Nov 20**)
+- **BST:** `BSTNode<K, T>` (fields `key`, `data`, `left`, `right`), BST core: `empty`, `size`, `findKey`, `retrieve`, `insert`, `removeKey`
 - **System:** `RideSharingSystem` skeleton (9 indexes, `nextRideId = 1`) + the two BST-inside-BST helpers, `addRider`, `searchRiderById`, `searchRidersByName`, `searchRidersByHomeCity`, `getAllRiders`, `loadRidersFromCSV`, `removeRider`, `searchRidesByRiderName`
 - **Classes:** `Person`, `Rider` (new order: `id, name, email, phoneNumber, homeCity`)
 - **Main:** menu loop, start-up loading, `MM/DD/YYYY HH:MM` date reader, options 1, 3, 4, 7, 12
@@ -61,18 +61,6 @@ Every class to write already exists as a stub that compiles. The owner's name is
 - `private void deleteRide(IRide ride)` removes a ride from every index and schedule. `cancelRide`, `removeRider` and `removeDriver` all use it.
 - Ride index keys: by ID `ride.getRideId()`, by location `ride.getPickupLocation()`, by time `ride.getTimeSlot().getStart()`. Schedule key: `ride.getTimeSlot()`.
 - `RideSharingSystem` never prints. All input and output is in `Main`.
-
-## Timeline
-
-| Dates | Mohammed | Nawaf | Abdulrahman |
-|---|---|---|---|
-| Nov 18–20 | TimeSlot, ride classes, height | inOrder, rangeSearch, nbKeyComp, Driver | **BST core + helpers + Person/Rider (deliver Nov 20)** |
-| Nov 21–25 | **Both schedule methods, deleteRide/cancelRide (deliver Nov 25)** | addDriver, driver searches, load drivers, ride listings, time range | addRider, rider searches, load riders, searchRidesByRiderName |
-| Nov 26–28 | getSharedRideParticipants; help test cascades | removeDriver, findAvailableDrivers, load rides, statistics | removeRider; menu skeleton and date reader |
-| Nov 28–30 | Main options 5, 10, 11, 0 | Main options 2, 6, 8, 9 | Main options 1, 3, 4, 7, 12 |
-| Nov 30 | Test Nawaf's code | Test Abdulrahman's code | Test Mohammed's code |
-| Dec 1–2 | Q4, class diagram, Q1 rows | Run options 2 and 6, write Q3, Q1 rows | Q2, cover sheet, Q1 rows |
-| Dec 3 | Final check | **Assemble PDF + ZIP, submit on LMS** | Final check |
 
 All three must attend the demo after submission.
 

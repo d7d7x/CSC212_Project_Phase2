@@ -48,7 +48,7 @@ private int nextRideId = 1;
         index.removeKey(outerKey);
     }
 
-    // TODO (Mohammed Saud Altamimi): private void deleteRide(IRide ride) - removes a ride from every index and schedule (deliver Nov 25)
+    // removes a ride from every index and schedule
     private void deleteRide(IRide ride) {
         int rideId = ride.getRideId();
         ITimeSlot timeSlot = ride.getTimeSlot();
@@ -234,7 +234,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
     // ======================= Nawaf bin Jurayyan =======================
     @Override
     public int loadDriversFromCSV(String driversFilePath) {
-        // TODO (Nawaf bin Jurayyan)
         if (driversFilePath == null) {
         return -1;
     }
@@ -276,7 +275,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     @Override
     public int loadRidesFromCSV(String ridesFilePath) {
-        // TODO (Nawaf bin Jurayyan)
          if (ridesFilePath == null) {
         return -1;
     }
@@ -390,7 +388,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     @Override
     public boolean addDriver(IDriver driver) {
-        // TODO (Nawaf bin Jurayyan)
          if (driver == null) {
         return false;
     }
@@ -419,7 +416,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     @Override
     public IDriver searchDriverById(int driverId) {
-        // TODO (Nawaf bin Jurayyan)
         if (driversById.findKey(driverId)) {
             return driversById.retrieve();
         }
@@ -428,7 +424,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     @Override
     public LinkedList<IDriver> searchDriversByVehicleType(VehicleType vehicleType) {
-        // TODO (Nawaf bin Jurayyan)
         if (driversByVehicleType.findKey(vehicleType)) {
             return driversByVehicleType.retrieve().inOrder();
         }
@@ -437,7 +432,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     @Override
     public LinkedList<IDriver> getAllDrivers() {
-        // TODO (Nawaf bin Jurayyan)
         if (driversById.empty()) {
             return new LinkedList<IDriver>();
         }
@@ -448,7 +442,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     @Override
     public boolean removeDriver(int driverId) {
-        // TODO (Nawaf bin Jurayyan)
         if (!driversById.findKey(driverId)) 
             return false;
      IDriver driver = driversById.retrieve();
@@ -482,7 +475,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 }
     @Override
     public LinkedList<IDriver> findAvailableDrivers(ITimeSlot timeSlot, VehicleType vehicleType) {
-        // TODO (Nawaf bin Jurayyan)
         LinkedList<IDriver> availableDrivers = new LinkedList<>();
 
         if (driversByVehicleType.findKey(vehicleType)) {
@@ -511,7 +503,6 @@ public LinkedList<IRide> searchRidesByRiderName(String riderName) {
 
     @Override
     public LinkedList<IRide> searchRidesByPickupLocation(String pickupLocation) {
-        // TODO (Nawaf bin Jurayyan)
         if (ridesByPickupLocation.findKey(pickupLocation)) {
             return ridesByPickupLocation.retrieve().inOrder();
         }
@@ -573,7 +564,6 @@ private LinkedList<IRide> collectRides(
 
     @Override
     public int nbKeyCompRiderById(int riderId) {
-        // TODO (Nawaf bin Jurayyan)
       
     return ridersById.nbKeyComp(riderId);
 }
@@ -664,7 +654,6 @@ public int indexHeight(IndexName index) {
 
     @Override
     public int scheduleSharedRide(String pickupLocation, String dropoffLocation, ITimeSlot timeSlot, int[] riderIds, int driverId) {
-        // TODO (Mohammed Saud Altamimi)
         if (timeSlot == null || pickupLocation == null || dropoffLocation == null
                 || riderIds == null || riderIds.length < 2) {
             return -1;
@@ -708,7 +697,6 @@ public int indexHeight(IndexName index) {
 
     @Override
     public boolean cancelRide(int rideId) {
-        // TODO (Mohammed Saud Altamimi)
         if(!ridesById.findKey(rideId))
             return false;
 
@@ -720,7 +708,6 @@ public int indexHeight(IndexName index) {
 
     @Override
     public LinkedList<IRider> getSharedRideParticipants(int rideId) {
-        // TODO (Mohammed Saud Altamimi)
         LinkedList<IRider> l=new LinkedList<>();
         
         if(!ridesById.findKey(rideId))

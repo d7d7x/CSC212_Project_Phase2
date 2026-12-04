@@ -6,7 +6,7 @@
  */
 public class BST<K extends Comparable<K>, T> implements IBST<K, T> {
 
-    // TODO (Abdulrahman Aldawood): fields (root, current, size counter)
+    // fields root current and size counter
     public BSTNode<K, T> root; 
     public BSTNode<K, T> current;
     public int size;
@@ -137,7 +137,6 @@ public boolean removeKey(K key) {
     // ======================= Nawaf bin Jurayyan =======================
     @Override
     public LinkedList<T> inOrder() {
-       // TODO (Nawaf bin Jurayyan)
         if(root == null)
         return new LinkedList<>(); // empty list, not null
     LinkedList<T> list = new LinkedList<>();
@@ -154,7 +153,6 @@ public boolean removeKey(K key) {
 
     @Override
     public LinkedList<T> rangeSearch(K low, K high) {
-        // TODO (Nawaf bin Jurayyan)
       if(root == null)
         return new LinkedList<>(); // empty list, not null
     LinkedList<T> list = new LinkedList<>();
@@ -177,7 +175,6 @@ public boolean removeKey(K key) {
 
     @Override
     public int nbKeyComp(K key) {
-        // TODO (Nawaf bin Jurayyan)
         if (root == null || key == null)
             return 0;
 
@@ -200,7 +197,6 @@ public boolean removeKey(K key) {
     // ======================= Mohammed Saud Altamimi =======================
     @Override
     public int height() {
-        // TODO (Mohammed Saud Altamimi)
         return recHeight(root);
     }
     private int recHeight(BSTNode<K,T> node){
