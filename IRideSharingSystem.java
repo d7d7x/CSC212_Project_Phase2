@@ -1,4 +1,3 @@
-// Given with the spec, do not change. Implemented in RideSharingSystem.java by Abdulrahman Aldawood, Nawaf bin Jurayyan and Mohammed Saud Altamimi.
 /**
  * The Ride-Sharing System (Phase 2). It must store its data in the BST indexes
  * listed in Section 2.3 of the assignment. Ride IDs are assigned 1, 2, 3, ...

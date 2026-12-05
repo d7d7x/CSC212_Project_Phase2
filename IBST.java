@@ -1,4 +1,3 @@
-// Given with the spec, do not change. Implemented in BST.java by Abdulrahman Aldawood, Nawaf bin Jurayyan and Mohammed Saud Altamimi.
 /**
  * A Binary Search Tree whose key can be any comparable type: the generic
  * version of the BST class developed in class. Keys are unique and must be

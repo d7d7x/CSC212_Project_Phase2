@@ -1,4 +1,3 @@
-// Given with the spec, do not change. Implemented by Mohammed Saud Altamimi (TimeSlot.java).
 /**
  * A half-open time interval [start, end): start is the pickup date/time and
  * end is the drop-off date/time.

@@ -1,4 +1,3 @@
-// Given with the spec, do not change.
 /**
  * The set of vehicle types a driver's vehicle may be. (Unchanged from Phase 1.)
  * Like every Java enum, VehicleType implements Comparable<VehicleType>

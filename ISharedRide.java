@@ -1,4 +1,3 @@
-// Given with the spec, do not change. Implemented by Mohammed Saud Altamimi (SharedRide.java).
 /**
  * A shared ride. Participants are stored in a BST keyed by rider ID.
  */

@@ -1,4 +1,3 @@
-// Given with the spec, do not change. Implemented by Mohammed Saud Altamimi (Ride.java).
 /**
  * A ride. Rides are immutable and compared by ride ID.
  */
